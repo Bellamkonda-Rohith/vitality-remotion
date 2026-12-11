@@ -3,6 +3,8 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 import { PM_COLORS } from "../styles/tokens";
 import { FONT_MONO, FONT_ORBITRON, FONT_SANS } from "../styles/fonts";
 import { OrangeCore } from "../components/OrangeCore";
+import { BezierConduits } from "../components/BezierConduits";
+import { FilmAndGridOverlay } from "../components/FilmAndGridOverlay";
 import beatTimings from "../data/beatTimings.json";
 
 export const PMScene03: React.FC = () => {
@@ -12,8 +14,9 @@ export const PMScene03: React.FC = () => {
   const s3 = beatTimings.scenes[2];
   const cues = s3.cues;
 
-  const entryX = interpolate(frame, [0, 14], [140, 0], { extrapolateRight: "clamp" });
-  const exitScale = interpolate(frame, [s3.durationFrames - 10, s3.durationFrames], [1, 1.12], {
+  const entryFlip = interpolate(frame, [0, 10], [-75, 0], { extrapolateRight: "clamp" });
+  const camScale = interpolate(frame, [0, s3.durationFrames], [1.0, 1.04]);
+  const collapseWires = interpolate(frame, [s3.durationFrames - 12, s3.durationFrames], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -30,12 +33,7 @@ export const PMScene03: React.FC = () => {
     { tag: "04 · FLUSH", title: "3 Liters Water", sub: "Hydrates cells daily", pop: wPop, frameAt: cues.water },
   ];
 
-  // Animated Bezier path draw-on connecting Hub -> 4 Nutrition Cards
   const activeCount = [cues.protein, cues.fiber, cues.zinc, cues.water].filter((c) => frame >= c).length;
-  const pathDraw = interpolate(frame, [cues.protein - 6, cues.water + 16], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
 
   return (
     <AbsoluteFill
@@ -44,23 +42,36 @@ export const PMScene03: React.FC = () => {
         justifyContent: "center",
         alignItems: "center",
         padding: isPortrait ? "80px 40px 250px" : "54px 86px 135px",
+        overflow: "hidden",
       }}
     >
+      <FilmAndGridOverlay dark={false} gridOpacity={0.07} />
+
       <div
         style={{
+          position: "relative",
           width: "100%",
           maxWidth: 1320,
           display: "flex",
           flexDirection: isPortrait ? "column" : "row",
-          gap: 28,
+          gap: 44,
           alignItems: "stretch",
-          transform: `translateX(${entryX}px) scale(${exitScale})`,
+          zIndex: 2,
+          transform: `perspective(1400px) rotateY(${entryFlip}deg) scale(${camScale})`,
         }}
       >
-        {/* Art-Directed Orange Nutrition Hub + Animated Bezier Flow Connectors */}
+        {/* Real Animated Bezier Energy Conduits Connecting Hub -> Cards */}
+        {!isPortrait && (
+          <BezierConduits
+            cueFrames={[cues.protein, cues.fiber, cues.zinc, cues.water]}
+            collapse={collapseWires}
+          />
+        )}
+
+        {/* Left Signal Orange Nutrition Hub */}
         <div
           style={{
-            flex: isPortrait ? "none" : 0.95,
+            flex: isPortrait ? "none" : 0.9,
             backgroundColor: PM_COLORS.orange,
             borderRadius: 28,
             padding: "36px 34px",
@@ -68,8 +79,7 @@ export const PMScene03: React.FC = () => {
             flexDirection: "column",
             justifyContent: "space-between",
             color: PM_COLORS.bg,
-            position: "relative",
-            overflow: "hidden",
+            zIndex: 2,
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -86,30 +96,16 @@ export const PMScene03: React.FC = () => {
             >
               ▶ PILLAR 01
             </span>
-            <span style={{ fontFamily: FONT_MONO, fontSize: 16 }}>
-              INPUTS: {activeCount}/4
-            </span>
+            <span style={{ fontFamily: FONT_MONO, fontSize: 16 }}>INPUTS: {activeCount}/4</span>
           </div>
 
-          {/* Concept-to-Card Animated Flow Diagram */}
-          <div style={{ display: "flex", alignItems: "center", gap: 20, margin: "18px 0" }}>
-            <div style={{ backgroundColor: PM_COLORS.black, borderRadius: 20, padding: 14 }}>
-              <OrangeCore size={56} rotationDeg={frame * 2.5} glow={false} />
+          <div style={{ display: "flex", alignItems: "center", gap: 18, margin: "18px 0" }}>
+            <div style={{ backgroundColor: PM_COLORS.black, borderRadius: 20, padding: 16 }}>
+              <OrangeCore size={58} rotationDeg={frame * 2.5} glow={false} />
             </div>
-            <svg width="220" height="90" viewBox="0 0 220 90" style={{ overflow: "visible" }}>
-              {[-30, -10, 10, 30].map((dy, i) => (
-                <path
-                  key={i}
-                  d={`M 0 45 C 80 45, 130 ${45 + dy}, 220 ${45 + dy * 1.4}`}
-                  fill="none"
-                  stroke="#FFFFFF"
-                  strokeWidth={i < activeCount ? 3 : 1.5}
-                  strokeDasharray="240"
-                  strokeDashoffset={240 * (1 - pathDraw)}
-                  opacity={i < activeCount ? 0.95 : 0.35}
-                />
-              ))}
-            </svg>
+            <span style={{ fontFamily: FONT_MONO, fontSize: 15, opacity: 0.92 }}>
+              CONDUIT_BUS_04 →
+            </span>
           </div>
 
           <div>
@@ -130,13 +126,14 @@ export const PMScene03: React.FC = () => {
           </div>
         </div>
 
-        {/* 2x2 Dimensional Perspective Cards */}
+        {/* Right 2x2 Dimensional Cards */}
         <div
           style={{
-            flex: 1.35,
+            flex: 1.4,
             display: "grid",
             gridTemplateColumns: "1fr 1fr",
-            gap: 18,
+            gap: 20,
+            zIndex: 6,
           }}
         >
           {items.map((item) => {
@@ -154,8 +151,9 @@ export const PMScene03: React.FC = () => {
                   flexDirection: "column",
                   justifyContent: "space-between",
                   gap: 14,
-                  transform: `perspective(900px) rotateY(${(1 - item.pop) * -14}deg) scale(${0.92 + 0.08 * item.pop})`,
-                  opacity: 0.4 + 0.6 * item.pop,
+                  transform: `perspective(900px) rotateY(${(1 - item.pop) * -14}deg) scale(${isActive ? 1.02 : 0.96})`,
+                  boxShadow: isActive ? "0 18px 40px rgba(7,7,8,0.18)" : undefined,
+                  opacity: 0.45 + 0.55 * item.pop,
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -163,7 +161,7 @@ export const PMScene03: React.FC = () => {
                     style={{
                       fontFamily: FONT_MONO,
                       fontSize: 15,
-                      color: isActive ? PM_COLORS.orange : PM_COLORS.muted,
+                      color: isActive ? PM_COLORS.orangeGlow : PM_COLORS.muted,
                       fontWeight: 700,
                     }}
                   >
@@ -181,7 +179,7 @@ export const PMScene03: React.FC = () => {
                       fontWeight: 700,
                     }}
                   >
-                    {isActive ? "ROUTED" : "WAIT"}
+                    {isActive ? "ACTIVE" : "WAIT"}
                   </span>
                 </div>
                 <div>

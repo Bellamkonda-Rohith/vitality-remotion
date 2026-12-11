@@ -19,13 +19,14 @@ export const COLORS = {
 
 export const PM_COLORS = {
   bg: "#FFFFFF",
-  surface: "#F2F2F2",
-  ink: "#111111",
-  black: "#000000",
-  muted: "#6B6B6B",
+  surface: "#F4F4F5",
+  ink: "#070708",
+  black: "#070708",
+  muted: "#6B7280",
   border: "#E5E5E5",
-  orange: "#F97316",
-  brandOrange: "#FE6E00",
+  orange: "#FF6B00",
+  orangeGlow: "#FF8A3D",
+  brandOrange: "#FF6B00",
   orangeWash: "#FFF7ED",
   destructive: "#E40014",
 } as const;

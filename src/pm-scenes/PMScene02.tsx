@@ -3,6 +3,7 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 import { PM_COLORS, SHADOWS } from "../styles/tokens";
 import { FONT_MONO, FONT_SANS } from "../styles/fonts";
 import { OrangeCore } from "../components/OrangeCore";
+import { FilmAndGridOverlay } from "../components/FilmAndGridOverlay";
 import beatTimings from "../data/beatTimings.json";
 
 export const PMScene02: React.FC = () => {
@@ -12,22 +13,27 @@ export const PMScene02: React.FC = () => {
   const s2 = beatTimings.scenes[1];
   const cues = s2.cues;
 
-  // Pick up leftward momentum from Scene 1
-  const entryX = interpolate(frame, [0, 14], [140, 0], { extrapolateRight: "clamp" });
-  const exitX = interpolate(frame, [s2.durationFrames - 12, s2.durationFrames], [0, -140], {
+  // Continuous camera dolly-in + 3D perspective tilt
+  const camScale = interpolate(frame, [0, s2.durationFrames], [1.0, 1.05]);
+  const exitFlip = interpolate(frame, [s2.durationFrames - 12, s2.durationFrames], [0, 90], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // Animated laser scanline sweeping across the diagnostic window
-  const scanProgress = interpolate(frame, [6, cues.skinBreak + 10], [0, 100], {
+  const scanProgress = interpolate(frame, [4, cues.skinBreak + 8], [0, 100], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   const sugarPop = spring({ frame: Math.max(0, frame - cues.sugar), fps, config: { damping: 14, stiffness: 250 } });
   const sitPop = spring({ frame: Math.max(0, frame - cues.sitting), fps, config: { damping: 14, stiffness: 250 } });
-  const crashPop = spring({ frame: Math.max(0, frame - cues.skinBreak), fps, config: { damping: 15, stiffness: 230 } });
+  const crashPop = spring({ frame: Math.max(0, frame - cues.skinBreak), fps, config: { damping: 14, stiffness: 240 } });
+
+  // Subtle camera-shake on SYSTEM_IMPACT lock-in
+  const shakeX =
+    frame >= cues.skinBreak && frame <= cues.skinBreak + 8
+      ? Math.sin((frame - cues.skinBreak) * 2.5) * 6
+      : 0;
 
   return (
     <AbsoluteFill
@@ -36,30 +42,23 @@ export const PMScene02: React.FC = () => {
         justifyContent: "center",
         alignItems: "center",
         padding: isPortrait ? "90px 44px 250px" : "54px 96px 135px",
+        overflow: "hidden",
       }}
     >
-      {/* Swiss Blueprint Grid */}
-      <AbsoluteFill
-        style={{
-          backgroundImage: `linear-gradient(to right, ${PM_COLORS.border} 1px, transparent 1px), linear-gradient(to bottom, ${PM_COLORS.border} 1px, transparent 1px)`,
-          backgroundSize: "48px 48px",
-          opacity: 0.75,
-          pointerEvents: "none",
-        }}
-      />
+      <FilmAndGridOverlay dark={false} gridOpacity={0.12} />
 
       <div
         style={{
           width: "100%",
-          maxWidth: 1180,
+          maxWidth: 1220,
           display: "flex",
           flexDirection: "column",
           gap: 24,
-          zIndex: 1,
-          transform: `translateX(${entryX + exitX}px)`,
+          zIndex: 2,
+          transform: `perspective(1400px) rotateY(${-3 + exitFlip}deg) rotateX(2deg) scale(${camScale}) translateX(${shakeX}px)`,
         }}
       >
-        {/* Scanning Diagnostic Header Window */}
+        {/* Scanning Diagnostic Window */}
         <div
           style={{
             position: "relative",
@@ -70,16 +69,16 @@ export const PMScene02: React.FC = () => {
             overflow: "hidden",
           }}
         >
-          {/* Moving Laser Scanline */}
+          {/* Volumetric Orange Laser Scan Bar */}
           <div
             style={{
               position: "absolute",
               top: 0,
               bottom: 0,
               left: `${scanProgress}%`,
-              width: 4,
+              width: 5,
               backgroundColor: PM_COLORS.orange,
-              boxShadow: "0 0 24px 6px rgba(249, 115, 22, 0.55)",
+              boxShadow: "0 0 28px 10px rgba(255, 107, 0, 0.55)",
               opacity: scanProgress < 99 ? 1 : 0,
               zIndex: 3,
             }}
@@ -108,7 +107,7 @@ export const PMScene02: React.FC = () => {
               style={{
                 fontFamily: FONT_SANS,
                 fontWeight: 800,
-                fontSize: isPortrait ? 44 : 56,
+                fontSize: isPortrait ? 44 : 58,
                 letterSpacing: "-0.03em",
                 color: PM_COLORS.ink,
               }}
@@ -119,8 +118,8 @@ export const PMScene02: React.FC = () => {
           </div>
         </div>
 
-        {/* Animated SVG Connector Lines from Scanner to Error Cards */}
-        <div style={{ position: "relative", display: "flex", flexDirection: isPortrait ? "column" : "row", gap: 24 }}>
+        {/* 2 Error Cards */}
+        <div style={{ display: "flex", flexDirection: isPortrait ? "column" : "row", gap: 24 }}>
           <div
             style={{
               flex: 1,
@@ -130,7 +129,7 @@ export const PMScene02: React.FC = () => {
               borderRadius: 18,
               padding: "24px 28px",
               opacity: sugarPop,
-              transform: `perspective(800px) rotateX(${(1 - sugarPop) * 18}deg) translateY(${(1 - sugarPop) * 20}px)`,
+              transform: `perspective(800px) rotateX(${(1 - sugarPop) * 20}deg) translateY(${(1 - sugarPop) * 20}px)`,
             }}
           >
             <div style={{ fontFamily: FONT_MONO, fontSize: 16, color: PM_COLORS.orange, fontWeight: 700 }}>
@@ -150,7 +149,7 @@ export const PMScene02: React.FC = () => {
               borderRadius: 18,
               padding: "24px 28px",
               opacity: sitPop,
-              transform: `perspective(800px) rotateX(${(1 - sitPop) * 18}deg) translateY(${(1 - sitPop) * 20}px)`,
+              transform: `perspective(800px) rotateX(${(1 - sitPop) * 20}deg) translateY(${(1 - sitPop) * 20}px)`,
             }}
           >
             <div style={{ fontFamily: FONT_MONO, fontSize: 16, color: PM_COLORS.destructive, fontWeight: 700 }}>

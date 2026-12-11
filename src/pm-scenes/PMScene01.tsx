@@ -4,6 +4,7 @@ import { PM_COLORS, SHADOWS } from "../styles/tokens";
 import { FONT_MONO, FONT_ORBITRON, FONT_SANS } from "../styles/fonts";
 import { KineticText } from "../components/KineticText";
 import { OrangeCore } from "../components/OrangeCore";
+import { FilmAndGridOverlay } from "../components/FilmAndGridOverlay";
 import beatTimings from "../data/beatTimings.json";
 
 export const PMScene01: React.FC = () => {
@@ -18,26 +19,34 @@ export const PMScene01: React.FC = () => {
   const skinPop = spring({ frame: Math.max(0, frame - cues.skin), fps, config: { damping: 16, stiffness: 200 } });
   const insidePop = spring({ frame: Math.max(0, frame - cues.inside), fps, config: { damping: 16, stiffness: 220 } });
 
-  // Continuous exit slide LEFT in final 12 frames to hand off to Scene 2
-  const exitX = interpolate(frame, [s1.durationFrames - 12, s1.durationFrames], [0, -140], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const exitOpacity = interpolate(frame, [s1.durationFrames - 8, s1.durationFrames], [1, 0.35], {
+  // Continuous micro-camera push (1.00 -> 1.05)
+  const camScale = interpolate(frame, [0, s1.durationFrames], [1.0, 1.05]);
+
+  // White flash-wipe from glowing OrangeCore right before Scene 1 Part B
+  const coreWipeScale = interpolate(frame, [cues.skin - 8, cues.skin], [1, 24], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // 16 converging geometric opening fragments
+  // Compress 3 cards horizontally into DIAGNOSTIC.EXE bar at end of Scene 1
+  const compressGap = interpolate(frame, [s1.durationFrames - 12, s1.durationFrames], [18, -40], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const exitLift = interpolate(frame, [s1.durationFrames - 10, s1.durationFrames], [0, -60], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
   const fragments = useMemo(
     () =>
-      Array.from({ length: 16 }, (_, i) => {
-        const angle = (i / 16) * Math.PI * 2;
+      Array.from({ length: 18 }, (_, i) => {
+        const angle = (i / 18) * Math.PI * 2;
         return {
-          startX: Math.cos(angle) * 760,
-          startY: Math.sin(angle) * 440,
-          size: 12 + (i % 4) * 8,
-          rot: i * 35,
+          startX: Math.cos(angle) * 820,
+          startY: Math.sin(angle) * 480,
+          size: 10 + (i % 4) * 9,
+          rot: i * 32,
           isOrange: i % 3 === 0,
         };
       }),
@@ -57,18 +66,22 @@ export const PMScene01: React.FC = () => {
         overflow: "hidden",
       }}
     >
-      {/* Part A: Cinematic Fragment Convergence + Kinetic Hook */}
+      <FilmAndGridOverlay dark={!isLightCut} />
+
+      {/* Part A: Opening Fragments + Kinetic Hook */}
       {!isLightCut && (
-        <>
+        <AbsoluteFill
+          style={{
+            justifyContent: "center",
+            alignItems: "center",
+            transform: `scale(${camScale})`,
+          }}
+        >
           {fragments.map((frag, i) => {
-            const p = spring({
-              frame: Math.max(0, frame - i * 0.6),
-              fps,
-              config: { damping: 18, stiffness: 160 },
-            });
-            const fx = interpolate(p, [0, 1], [frag.startX, Math.cos(i) * 280]);
-            const fy = interpolate(p, [0, 1], [frag.startY, Math.sin(i) * 160]);
-            const fade = interpolate(frame, [cues.creams, cues.creams + 14], [0.75, 0.14], {
+            const p = spring({ frame: Math.max(0, frame - i * 0.5), fps, config: { damping: 18, stiffness: 170 } });
+            const fx = interpolate(p, [0, 1], [frag.startX, Math.cos(i) * 320]);
+            const fy = interpolate(p, [0, 1], [frag.startY, Math.sin(i) * 185]);
+            const fade = interpolate(frame, [cues.creams, cues.creams + 14], [0.8, 0.16], {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             });
@@ -81,13 +94,12 @@ export const PMScene01: React.FC = () => {
                   height: frag.size,
                   backgroundColor: frag.isOrange ? PM_COLORS.orange : "#FFFFFF",
                   opacity: fade,
-                  transform: `translate(${fx}px, ${fy}px) rotate(${frag.rot + frame * 1.5}deg)`,
+                  transform: `translate(${fx}px, ${fy}px) rotate(${frag.rot + frame * 1.8}deg)`,
                 }}
               />
             );
           })}
 
-          {/* Mono HUD */}
           <div
             style={{
               position: "absolute",
@@ -113,11 +125,11 @@ export const PMScene01: React.FC = () => {
               alignItems: "center",
               textAlign: "center",
               gap: 18,
-              zIndex: 1,
+              zIndex: 2,
             }}
           >
-            <div style={{ transform: `scale(${0.65 + 0.35 * flashPop})` }}>
-              <OrangeCore size={76} rotationDeg={frame * 2.2} />
+            <div style={{ transform: `scale(${frame >= cues.skin - 8 ? coreWipeScale : 0.7 + 0.3 * flashPop})` }}>
+              <OrangeCore size={78} rotationDeg={frame * 2.5} />
             </div>
 
             <div style={{ fontFamily: FONT_MONO, fontSize: 20, color: "#A3A3A3", letterSpacing: "0.14em" }}>
@@ -128,7 +140,7 @@ export const PMScene01: React.FC = () => {
               style={{
                 fontFamily: FONT_SANS,
                 fontWeight: 800,
-                fontSize: isPortrait ? 110 : 142,
+                fontSize: isPortrait ? 110 : 146,
                 lineHeight: 0.9,
                 letterSpacing: "-0.04em",
                 color: frame >= cues.creams ? PM_COLORS.orange : PM_COLORS.bg,
@@ -141,30 +153,31 @@ export const PMScene01: React.FC = () => {
             <KineticText
               text="WON'T FIX A TIRED SYSTEM."
               startFrame={cues.creams + 8}
-              stagger={1.1}
+              stagger={1.0}
               fontSize={isPortrait ? 36 : 44}
               color={PM_COLORS.bg}
               highlightWord="SYSTEM"
               highlightColor={PM_COLORS.orange}
             />
           </div>
-        </>
+        </AbsoluteFill>
       )}
 
-      {/* Part B: Product Promise — Kinetic Headline + Dimensional Cards */}
+      {/* Part B: Product Promise — Kinetic Headline + 3D Flip Cards */}
       {isLightCut && (
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: 30,
-            transform: `translateX(${exitX}px) scale(${0.92 + 0.08 * skinPop})`,
-            opacity: skinPop * exitOpacity,
+            gap: 32,
+            transform: `translateY(${exitLift}px) scale(${0.94 + 0.06 * skinPop})`,
+            opacity: skinPop,
+            zIndex: 2,
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <OrangeCore size={52} rotationDeg={frame * 2} />
+            <OrangeCore size={54} rotationDeg={frame * 2} />
             <div
               style={{
                 backgroundColor: PM_COLORS.orange,
@@ -185,17 +198,24 @@ export const PMScene01: React.FC = () => {
           <KineticText
             text="Built from the inside."
             startFrame={cues.skin + 2}
-            stagger={1.3}
-            fontSize={isPortrait ? 60 : 78}
+            stagger={1.2}
+            fontSize={isPortrait ? 60 : 80}
             color={PM_COLORS.ink}
             highlightWord="inside"
             highlightColor={PM_COLORS.orange}
           />
 
-          <div style={{ display: "flex", gap: 18, flexWrap: "wrap", justifyContent: "center" }}>
+          <div
+            style={{
+              display: "flex",
+              gap: compressGap,
+              flexWrap: "wrap",
+              justifyContent: "center",
+            }}
+          >
             {["Clean Skin", "Strong Hair", "Fit Body"].map((label, idx) => {
               const cardPop = spring({
-                frame: Math.max(0, frame - (cues.skin + 10 + idx * 7)),
+                frame: Math.max(0, frame - (cues.skin + 8 + idx * 7)),
                 fps,
                 config: { damping: 14, stiffness: 240 },
               });
@@ -208,11 +228,11 @@ export const PMScene01: React.FC = () => {
                     color: active ? PM_COLORS.bg : PM_COLORS.ink,
                     border: `2px solid ${active ? PM_COLORS.ink : PM_COLORS.border}`,
                     borderRadius: 18,
-                    padding: "16px 32px",
+                    padding: "18px 34px",
                     fontFamily: FONT_SANS,
                     fontWeight: 800,
                     fontSize: 28,
-                    transform: `perspective(800px) rotateX(${(1 - cardPop) * 28}deg) translateY(${(1 - cardPop) * 22}px)`,
+                    transform: `perspective(900px) rotateX(${(1 - cardPop) * 42}deg) translateY(${(1 - cardPop) * 24}px)`,
                     opacity: cardPop,
                   }}
                 >
