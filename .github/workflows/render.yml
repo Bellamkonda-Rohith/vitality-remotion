@@ -20,10 +20,11 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install FFmpeg
+      - name: Install FFmpeg & edge-tts fallback
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg python3-pip
+          pip3 install --break-system-packages edge-tts
 
       - name: Install dependencies
         run: npm install
@@ -44,7 +45,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          node scripts/generate_voice.mjs
+          if [ ! -f public/audio/vo_01.wav ]; then
+            node scripts/generate_voice.mjs
+          fi
           node scripts/sync_captions.mjs
 
       - name: Generate 4x3 Squint-Test contact sheet

@@ -1,898 +1,774 @@
 [
   {
     "startSec": 0.133,
-    "endSec": 1.927,
+    "endSec": 2.749,
     "words": [
       {
         "word": "Expensive",
         "startSec": 0.133,
-        "endSec": 0.671
+        "endSec": 0.918
       },
       {
         "word": "creams",
-        "startSec": 0.671,
-        "endSec": 1.03
+        "startSec": 0.918,
+        "endSec": 1.441
       },
       {
         "word": "won't",
-        "startSec": 1.03,
-        "endSec": 1.329
+        "startSec": 1.441,
+        "endSec": 1.877
       },
       {
         "word": "fix",
-        "startSec": 1.329,
-        "endSec": 1.508
+        "startSec": 1.877,
+        "endSec": 2.139
       },
       {
         "word": "a",
-        "startSec": 1.508,
-        "endSec": 1.628
+        "startSec": 2.139,
+        "endSec": 2.313
       },
       {
         "word": "tired",
-        "startSec": 1.628,
-        "endSec": 1.927
+        "startSec": 2.313,
+        "endSec": 2.749
       }
     ]
   },
   {
-    "startSec": 1.927,
-    "endSec": 3.78,
+    "startSec": 2.749,
+    "endSec": 5.452,
     "words": [
       {
         "word": "system.",
-        "startSec": 1.927,
-        "endSec": 2.345
+        "startSec": 2.749,
+        "endSec": 3.359
       },
       {
         "word": "Clean",
-        "startSec": 2.345,
-        "endSec": 2.644
+        "startSec": 3.359,
+        "endSec": 3.795
       },
       {
         "word": "skin,",
-        "startSec": 2.644,
-        "endSec": 2.943
+        "startSec": 3.795,
+        "endSec": 4.231
       },
       {
         "word": "strong",
-        "startSec": 2.943,
-        "endSec": 3.302
+        "startSec": 4.231,
+        "endSec": 4.754
       },
       {
         "word": "hair,",
-        "startSec": 3.302,
-        "endSec": 3.601
+        "startSec": 4.754,
+        "endSec": 5.19
       },
       {
         "word": "and",
-        "startSec": 3.601,
-        "endSec": 3.78
+        "startSec": 5.19,
+        "endSec": 5.452
       }
     ]
   },
   {
-    "startSec": 3.78,
-    "endSec": 5.036,
+    "startSec": 5.452,
+    "endSec": 7.282,
     "words": [
       {
         "word": "a",
-        "startSec": 3.78,
-        "endSec": 3.9
+        "startSec": 5.452,
+        "endSec": 5.626
       },
       {
         "word": "fit",
-        "startSec": 3.9,
-        "endSec": 4.079
+        "startSec": 5.626,
+        "endSec": 5.888
       },
       {
         "word": "body",
-        "startSec": 4.079,
-        "endSec": 4.318
+        "startSec": 5.888,
+        "endSec": 6.236
       },
       {
         "word": "are",
-        "startSec": 4.318,
-        "endSec": 4.497
+        "startSec": 6.236,
+        "endSec": 6.498
       },
       {
         "word": "built",
-        "startSec": 4.497,
-        "endSec": 4.796
+        "startSec": 6.498,
+        "endSec": 6.934
       },
       {
         "word": "from",
-        "startSec": 4.796,
-        "endSec": 5.036
+        "startSec": 6.934,
+        "endSec": 7.282
       }
     ]
   },
   {
-    "startSec": 5.036,
-    "endSec": 5.633,
+    "startSec": 7.282,
+    "endSec": 8.154,
     "words": [
       {
         "word": "the",
-        "startSec": 5.036,
-        "endSec": 5.215
+        "startSec": 7.282,
+        "endSec": 7.544
       },
       {
         "word": "inside.",
-        "startSec": 5.215,
-        "endSec": 5.633
+        "startSec": 7.544,
+        "endSec": 8.154
       }
     ]
   },
   {
-    "startSec": 6.133,
-    "endSec": 8.003,
+    "startSec": 8.7,
+    "endSec": 10.658,
     "words": [
       {
         "word": "When",
-        "startSec": 6.133,
-        "endSec": 6.445
+        "startSec": 8.7,
+        "endSec": 9.026
       },
       {
         "word": "you",
-        "startSec": 6.445,
-        "endSec": 6.679
+        "startSec": 9.026,
+        "endSec": 9.271
       },
       {
         "word": "run",
-        "startSec": 6.679,
-        "endSec": 6.912
+        "startSec": 9.271,
+        "endSec": 9.516
       },
       {
         "word": "on",
-        "startSec": 6.912,
-        "endSec": 7.068
+        "startSec": 9.516,
+        "endSec": 9.679
       },
       {
         "word": "sugar",
-        "startSec": 7.068,
-        "endSec": 7.458
+        "startSec": 9.679,
+        "endSec": 10.087
       },
       {
         "word": "spikes,",
-        "startSec": 7.458,
-        "endSec": 8.003
+        "startSec": 10.087,
+        "endSec": 10.658
       }
     ]
   },
   {
-    "startSec": 8.003,
-    "endSec": 10.028,
+    "startSec": 10.658,
+    "endSec": 12.779,
     "words": [
       {
         "word": "low",
-        "startSec": 8.003,
-        "endSec": 8.236
+        "startSec": 10.658,
+        "endSec": 10.903
       },
       {
         "word": "water,",
-        "startSec": 8.236,
-        "endSec": 8.704
+        "startSec": 10.903,
+        "endSec": 11.392
       },
       {
         "word": "and",
-        "startSec": 8.704,
-        "endSec": 8.938
+        "startSec": 11.392,
+        "endSec": 11.637
       },
       {
         "word": "sitting",
-        "startSec": 8.938,
-        "endSec": 9.483
+        "startSec": 11.637,
+        "endSec": 12.208
       },
       {
         "word": "all",
-        "startSec": 9.483,
-        "endSec": 9.716
+        "startSec": 12.208,
+        "endSec": 12.453
       },
       {
         "word": "day,",
-        "startSec": 9.716,
-        "endSec": 10.028
+        "startSec": 12.453,
+        "endSec": 12.779
       }
     ]
   },
   {
-    "startSec": 10.028,
-    "endSec": 12.209,
+    "startSec": 12.779,
+    "endSec": 15.064,
     "words": [
       {
         "word": "your",
-        "startSec": 10.028,
-        "endSec": 10.34
+        "startSec": 12.779,
+        "endSec": 13.106
       },
       {
         "word": "skin",
-        "startSec": 10.34,
-        "endSec": 10.651
+        "startSec": 13.106,
+        "endSec": 13.432
       },
       {
         "word": "breaks",
-        "startSec": 10.651,
-        "endSec": 11.119
+        "startSec": 13.432,
+        "endSec": 13.922
       },
       {
         "word": "out,",
-        "startSec": 11.119,
-        "endSec": 11.43
+        "startSec": 13.922,
+        "endSec": 14.248
       },
       {
         "word": "hair",
-        "startSec": 11.43,
-        "endSec": 11.742
+        "startSec": 14.248,
+        "endSec": 14.574
       },
       {
         "word": "thins,",
-        "startSec": 11.742,
-        "endSec": 12.209
+        "startSec": 14.574,
+        "endSec": 15.064
       }
     ]
   },
   {
-    "startSec": 12.209,
-    "endSec": 13.533,
+    "startSec": 15.064,
+    "endSec": 16.451,
     "words": [
       {
         "word": "and",
-        "startSec": 12.209,
-        "endSec": 12.443
+        "startSec": 15.064,
+        "endSec": 15.309
       },
       {
         "word": "energy",
-        "startSec": 12.443,
-        "endSec": 12.91
+        "startSec": 15.309,
+        "endSec": 15.798
       },
       {
         "word": "crashes.",
-        "startSec": 12.91,
-        "endSec": 13.533
+        "startSec": 15.798,
+        "endSec": 16.451
       }
     ]
   },
   {
-    "startSec": 14.133,
-    "endSec": 16.289,
+    "startSec": 17,
+    "endSec": 19.18,
     "words": [
       {
-        "word": "Start",
-        "startSec": 14.133,
-        "endSec": 14.518
+        "word": "First,",
+        "startSec": 17,
+        "endSec": 17.467
       },
       {
-        "word": "with",
-        "startSec": 14.518,
-        "endSec": 14.826
+        "word": "fix",
+        "startSec": 17.467,
+        "endSec": 17.701
       },
-      {
-        "word": "Pillar",
-        "startSec": 14.826,
-        "endSec": 15.288
-      },
-      {
-        "word": "One:",
-        "startSec": 15.288,
-        "endSec": 15.596
-      },
-      {
-        "word": "Fuel.",
-        "startSec": 15.596,
-        "endSec": 15.981
-      },
-      {
-        "word": "Feed",
-        "startSec": 15.981,
-        "endSec": 16.289
-      }
-    ]
-  },
-  {
-    "startSec": 16.289,
-    "endSec": 18.754,
-    "words": [
       {
         "word": "your",
-        "startSec": 16.289,
-        "endSec": 16.598
+        "startSec": 17.701,
+        "endSec": 18.012
+      },
+      {
+        "word": "fuel.",
+        "startSec": 18.012,
+        "endSec": 18.401
+      },
+      {
+        "word": "Eat",
+        "startSec": 18.401,
+        "endSec": 18.635
+      },
+      {
+        "word": "protein",
+        "startSec": 18.635,
+        "endSec": 19.18
+      }
+    ]
+  },
+  {
+    "startSec": 19.18,
+    "endSec": 21.749,
+    "words": [
+      {
+        "word": "for",
+        "startSec": 19.18,
+        "endSec": 19.413
       },
       {
         "word": "hair",
-        "startSec": 16.598,
-        "endSec": 16.906
+        "startSec": 19.413,
+        "endSec": 19.725
       },
       {
-        "word": "keratin",
-        "startSec": 16.906,
-        "endSec": 17.445
+        "word": "keratin,",
+        "startSec": 19.725,
+        "endSec": 20.348
       },
       {
-        "word": "with",
-        "startSec": 17.445,
-        "endSec": 17.753
+        "word": "fiber-rich",
+        "startSec": 20.348,
+        "endSec": 21.126
       },
       {
-        "word": "daily",
-        "startSec": 17.753,
-        "endSec": 18.138
-      },
-      {
-        "word": "protein,",
-        "startSec": 18.138,
-        "endSec": 18.754
-      }
-    ]
-  },
-  {
-    "startSec": 18.754,
-    "endSec": 21.141,
-    "words": [
-      {
-        "word": "steady",
-        "startSec": 18.754,
-        "endSec": 19.216
-      },
-      {
-        "word": "your",
-        "startSec": 19.216,
-        "endSec": 19.524
-      },
-      {
-        "word": "glucose",
-        "startSec": 19.524,
-        "endSec": 20.063
-      },
-      {
-        "word": "with",
-        "startSec": 20.063,
-        "endSec": 20.371
-      },
-      {
-        "word": "millets",
-        "startSec": 20.371,
-        "endSec": 20.91
-      },
-      {
-        "word": "and",
-        "startSec": 20.91,
-        "endSec": 21.141
-      }
-    ]
-  },
-  {
-    "startSec": 21.141,
-    "endSec": 23.297,
-    "words": [
-      {
-        "word": "fiber",
-        "startSec": 21.141,
-        "endSec": 21.526
+        "word": "carbs",
+        "startSec": 21.126,
+        "endSec": 21.516
       },
       {
         "word": "for",
-        "startSec": 21.526,
-        "endSec": 21.757
-      },
+        "startSec": 21.516,
+        "endSec": 21.749
+      }
+    ]
+  },
+  {
+    "startSec": 21.749,
+    "endSec": 24.007,
+    "words": [
       {
         "word": "clear",
-        "startSec": 21.757,
-        "endSec": 22.142
+        "startSec": 21.749,
+        "endSec": 22.138
       },
       {
         "word": "skin,",
-        "startSec": 22.142,
-        "endSec": 22.527
-      },
-      {
-        "word": "add",
-        "startSec": 22.527,
-        "endSec": 22.758
+        "startSec": 22.138,
+        "endSec": 22.528
       },
       {
         "word": "healthy",
-        "startSec": 22.758,
-        "endSec": 23.297
-      }
-    ]
-  },
-  {
-    "startSec": 23.297,
-    "endSec": 25.453,
-    "words": [
+        "startSec": 22.528,
+        "endSec": 23.073
+      },
       {
         "word": "fats",
-        "startSec": 23.297,
-        "endSec": 23.605
-      },
-      {
-        "word": "and",
-        "startSec": 23.605,
-        "endSec": 23.836
-      },
-      {
-        "word": "zinc",
-        "startSec": 23.836,
-        "endSec": 24.144
-      },
-      {
-        "word": "for",
-        "startSec": 24.144,
-        "endSec": 24.375
-      },
-      {
-        "word": "scalp",
-        "startSec": 24.375,
-        "endSec": 24.76
-      },
-      {
-        "word": "strength,",
-        "startSec": 24.76,
-        "endSec": 25.453
-      }
-    ]
-  },
-  {
-    "startSec": 25.453,
-    "endSec": 27.455,
-    "words": [
-      {
-        "word": "and",
-        "startSec": 25.453,
-        "endSec": 25.684
-      },
-      {
-        "word": "flush",
-        "startSec": 25.684,
-        "endSec": 26.069
-      },
-      {
-        "word": "your",
-        "startSec": 26.069,
-        "endSec": 26.377
-      },
-      {
-        "word": "cells",
-        "startSec": 26.377,
-        "endSec": 26.762
+        "startSec": 23.073,
+        "endSec": 23.384
       },
       {
         "word": "with",
-        "startSec": 26.762,
-        "endSec": 27.07
+        "startSec": 23.384,
+        "endSec": 23.695
+      },
+      {
+        "word": "zinc",
+        "startSec": 23.695,
+        "endSec": 24.007
+      }
+    ]
+  },
+  {
+    "startSec": 24.007,
+    "endSec": 26.109,
+    "words": [
+      {
+        "word": "for",
+        "startSec": 24.007,
+        "endSec": 24.24
+      },
+      {
+        "word": "your",
+        "startSec": 24.24,
+        "endSec": 24.552
+      },
+      {
+        "word": "scalp,",
+        "startSec": 24.552,
+        "endSec": 25.019
+      },
+      {
+        "word": "and",
+        "startSec": 25.019,
+        "endSec": 25.253
       },
       {
         "word": "three",
-        "startSec": 27.07,
-        "endSec": 27.455
-      }
-    ]
-  },
-  {
-    "startSec": 27.455,
-    "endSec": 28.533,
-    "words": [
+        "startSec": 25.253,
+        "endSec": 25.642
+      },
       {
         "word": "liters",
-        "startSec": 27.455,
-        "endSec": 27.917
-      },
-      {
-        "word": "of",
-        "startSec": 27.917,
-        "endSec": 28.071
-      },
-      {
-        "word": "water.",
-        "startSec": 28.071,
-        "endSec": 28.533
+        "startSec": 25.642,
+        "endSec": 26.109
       }
     ]
   },
   {
-    "startSec": 29.133,
-    "endSec": 31.894,
+    "startSec": 26.109,
+    "endSec": 27.121,
     "words": [
       {
-        "word": "Pillar",
-        "startSec": 29.133,
-        "endSec": 29.668
+        "word": "of",
+        "startSec": 26.109,
+        "endSec": 26.265
       },
       {
-        "word": "Two:",
-        "startSec": 29.668,
-        "endSec": 30.024
+        "word": "water",
+        "startSec": 26.265,
+        "endSec": 26.654
       },
       {
-        "word": "Flow.",
-        "startSec": 30.024,
-        "endSec": 30.469
+        "word": "daily.",
+        "startSec": 26.654,
+        "endSec": 27.121
+      }
+    ]
+  },
+  {
+    "startSec": 27.667,
+    "endSec": 29.904,
+    "words": [
+      {
+        "word": "Second,",
+        "startSec": 27.667,
+        "endSec": 28.226
+      },
+      {
+        "word": "move",
+        "startSec": 28.226,
+        "endSec": 28.546
+      },
+      {
+        "word": "for",
+        "startSec": 28.546,
+        "endSec": 28.786
+      },
+      {
+        "word": "blood",
+        "startSec": 28.786,
+        "endSec": 29.185
+      },
+      {
+        "word": "flow.",
+        "startSec": 29.185,
+        "endSec": 29.585
       },
       {
         "word": "Lift",
-        "startSec": 30.469,
-        "endSec": 30.826
-      },
+        "startSec": 29.585,
+        "endSec": 29.904
+      }
+    ]
+  },
+  {
+    "startSec": 29.904,
+    "endSec": 32.142,
+    "words": [
       {
         "word": "weights",
-        "startSec": 30.826,
-        "endSec": 31.449
+        "startSec": 29.904,
+        "endSec": 30.464
       },
       {
         "word": "three",
-        "startSec": 31.449,
-        "endSec": 31.894
-      }
-    ]
-  },
-  {
-    "startSec": 31.894,
-    "endSec": 34.477,
-    "words": [
+        "startSec": 30.464,
+        "endSec": 30.864
+      },
       {
         "word": "times",
-        "startSec": 31.894,
-        "endSec": 32.34
+        "startSec": 30.864,
+        "endSec": 31.263
       },
       {
         "word": "a",
-        "startSec": 32.34,
-        "endSec": 32.518
+        "startSec": 31.263,
+        "endSec": 31.423
       },
       {
         "word": "week,",
-        "startSec": 32.518,
-        "endSec": 32.963
+        "startSec": 31.423,
+        "endSec": 31.823
       },
       {
         "word": "walk",
-        "startSec": 32.963,
-        "endSec": 33.319
+        "startSec": 31.823,
+        "endSec": 32.142
+      }
+    ]
+  },
+  {
+    "startSec": 32.142,
+    "endSec": 34.7,
+    "words": [
+      {
+        "word": "briskly",
+        "startSec": 32.142,
+        "endSec": 32.702
+      },
+      {
+        "word": "for",
+        "startSec": 32.702,
+        "endSec": 32.942
       },
       {
         "word": "thirty",
-        "startSec": 33.319,
-        "endSec": 33.854
+        "startSec": 32.942,
+        "endSec": 33.421
       },
       {
-        "word": "minutes",
-        "startSec": 33.854,
-        "endSec": 34.477
-      }
-    ]
-  },
-  {
-    "startSec": 34.477,
-    "endSec": 37.416,
-    "words": [
-      {
-        "word": "every",
-        "startSec": 34.477,
-        "endSec": 34.922
+        "word": "minutes,",
+        "startSec": 33.421,
+        "endSec": 34.06
       },
-      {
-        "word": "single",
-        "startSec": 34.922,
-        "endSec": 35.457
-      },
-      {
-        "word": "day",
-        "startSec": 35.457,
-        "endSec": 35.724
-      },
-      {
-        "word": "to",
-        "startSec": 35.724,
-        "endSec": 35.902
-      },
-      {
-        "word": "boost",
-        "startSec": 35.902,
-        "endSec": 36.347
-      },
-      {
-        "word": "circulation,",
-        "startSec": 36.347,
-        "endSec": 37.416
-      }
-    ]
-  },
-  {
-    "startSec": 37.416,
-    "endSec": 39.732,
-    "words": [
       {
         "word": "and",
-        "startSec": 37.416,
-        "endSec": 37.683
+        "startSec": 34.06,
+        "endSec": 34.3
       },
       {
         "word": "rinse",
-        "startSec": 37.683,
-        "endSec": 38.129
+        "startSec": 34.3,
+        "endSec": 34.7
+      }
+    ]
+  },
+  {
+    "startSec": 34.7,
+    "endSec": 36.858,
+    "words": [
+      {
+        "word": "after",
+        "startSec": 34.7,
+        "endSec": 35.099
+      },
+      {
+        "word": "sweat",
+        "startSec": 35.099,
+        "endSec": 35.499
+      },
+      {
+        "word": "to",
+        "startSec": 35.499,
+        "endSec": 35.659
+      },
+      {
+        "word": "keep",
+        "startSec": 35.659,
+        "endSec": 35.979
+      },
+      {
+        "word": "pores",
+        "startSec": 35.979,
+        "endSec": 36.378
+      },
+      {
+        "word": "clear.",
+        "startSec": 36.378,
+        "endSec": 36.858
+      }
+    ]
+  },
+  {
+    "startSec": 37.4,
+    "endSec": 39.842,
+    "words": [
+      {
+        "word": "Finally,",
+        "startSec": 37.4,
+        "endSec": 38.011
+      },
+      {
+        "word": "protect",
+        "startSec": 38.011,
+        "endSec": 38.545
       },
       {
         "word": "your",
-        "startSec": 38.129,
-        "endSec": 38.485
+        "startSec": 38.545,
+        "endSec": 38.85
       },
       {
-        "word": "face",
-        "startSec": 38.485,
-        "endSec": 38.841
-      },
-      {
-        "word": "right",
-        "startSec": 38.841,
-        "endSec": 39.286
-      },
-      {
-        "word": "after",
-        "startSec": 39.286,
-        "endSec": 39.732
-      }
-    ]
-  },
-  {
-    "startSec": 39.732,
-    "endSec": 40.533,
-    "words": [
-      {
-        "word": "you",
-        "startSec": 39.732,
-        "endSec": 39.999
-      },
-      {
-        "word": "sweat.",
-        "startSec": 39.999,
-        "endSec": 40.533
-      }
-    ]
-  },
-  {
-    "startSec": 41.133,
-    "endSec": 43.776,
-    "words": [
-      {
-        "word": "Pillar",
-        "startSec": 41.133,
-        "endSec": 41.645
-      },
-      {
-        "word": "Three:",
-        "startSec": 41.645,
-        "endSec": 42.156
-      },
-      {
-        "word": "Repair.",
-        "startSec": 42.156,
-        "endSec": 42.753
+        "word": "sleep.",
+        "startSec": 38.85,
+        "endSec": 39.308
       },
       {
         "word": "Seven",
-        "startSec": 42.753,
-        "endSec": 43.179
+        "startSec": 39.308,
+        "endSec": 39.689
       },
       {
         "word": "to",
-        "startSec": 43.179,
-        "endSec": 43.35
-      },
-      {
-        "word": "eight",
-        "startSec": 43.35,
-        "endSec": 43.776
+        "startSec": 39.689,
+        "endSec": 39.842
       }
     ]
   },
   {
-    "startSec": 43.776,
-    "endSec": 45.651,
+    "startSec": 39.842,
+    "endSec": 41.521,
     "words": [
       {
+        "word": "eight",
+        "startSec": 39.842,
+        "endSec": 40.224
+      },
+      {
         "word": "hours",
-        "startSec": 43.776,
-        "endSec": 44.202
+        "startSec": 40.224,
+        "endSec": 40.605
       },
       {
         "word": "of",
-        "startSec": 44.202,
-        "endSec": 44.373
+        "startSec": 40.605,
+        "endSec": 40.758
       },
       {
         "word": "deep",
-        "startSec": 44.373,
-        "endSec": 44.714
+        "startSec": 40.758,
+        "endSec": 41.063
       },
       {
-        "word": "sleep",
-        "startSec": 44.714,
-        "endSec": 45.14
+        "word": "rest",
+        "startSec": 41.063,
+        "endSec": 41.368
       },
       {
         "word": "is",
-        "startSec": 45.14,
-        "endSec": 45.31
-      },
-      {
-        "word": "when",
-        "startSec": 45.31,
-        "endSec": 45.651
+        "startSec": 41.368,
+        "endSec": 41.521
       }
     ]
   },
   {
-    "startSec": 45.651,
-    "endSec": 49.232,
+    "startSec": 41.521,
+    "endSec": 43.887,
     "words": [
       {
+        "word": "when",
+        "startSec": 41.521,
+        "endSec": 41.826
+      },
+      {
         "word": "your",
-        "startSec": 45.651,
-        "endSec": 45.992
+        "startSec": 41.826,
+        "endSec": 42.132
       },
       {
         "word": "body",
-        "startSec": 45.992,
-        "endSec": 46.333
+        "startSec": 42.132,
+        "endSec": 42.437
       },
       {
-        "word": "rebuilds",
-        "startSec": 46.333,
-        "endSec": 47.015
+        "word": "actually",
+        "startSec": 42.437,
+        "endSec": 43.047
       },
       {
-        "word": "collagen,",
-        "startSec": 47.015,
-        "endSec": 47.783
+        "word": "repairs",
+        "startSec": 43.047,
+        "endSec": 43.582
       },
       {
-        "word": "balances",
-        "startSec": 47.783,
-        "endSec": 48.464
-      },
-      {
-        "word": "hormones,",
-        "startSec": 48.464,
-        "endSec": 49.232
+        "word": "skin",
+        "startSec": 43.582,
+        "endSec": 43.887
       }
     ]
   },
   {
-    "startSec": 49.232,
-    "endSec": 51.533,
+    "startSec": 43.887,
+    "endSec": 45.871,
     "words": [
       {
+        "word": "cells",
+        "startSec": 43.887,
+        "endSec": 44.268
+      },
+      {
         "word": "and",
-        "startSec": 49.232,
-        "endSec": 49.487
+        "startSec": 44.268,
+        "endSec": 44.497
       },
       {
-        "word": "locks",
-        "startSec": 49.487,
-        "endSec": 49.914
+        "word": "grows",
+        "startSec": 44.497,
+        "endSec": 44.879
       },
       {
-        "word": "in",
-        "startSec": 49.914,
-        "endSec": 50.084
+        "word": "stronger",
+        "startSec": 44.879,
+        "endSec": 45.489
+      },
+      {
+        "word": "hair.",
+        "startSec": 45.489,
+        "endSec": 45.871
+      }
+    ]
+  },
+  {
+    "startSec": 46.433,
+    "endSec": 48.437,
+    "words": [
+      {
+        "word": "Stack",
+        "startSec": 46.433,
+        "endSec": 46.791
+      },
+      {
+        "word": "these",
+        "startSec": 46.791,
+        "endSec": 47.149
+      },
+      {
+        "word": "three",
+        "startSec": 47.149,
+        "endSec": 47.506
+      },
+      {
+        "word": "habits",
+        "startSec": 47.506,
+        "endSec": 47.936
       },
       {
         "word": "daily",
-        "startSec": 50.084,
-        "endSec": 50.51
-      },
-      {
-        "word": "consistency.",
-        "startSec": 50.51,
-        "endSec": 51.533
-      }
-    ]
-  },
-  {
-    "startSec": 52.133,
-    "endSec": 54.129,
-    "words": [
-      {
-        "word": "Fuel,",
-        "startSec": 52.133,
-        "endSec": 52.549
-      },
-      {
-        "word": "flow,",
-        "startSec": 52.549,
-        "endSec": 52.965
-      },
-      {
-        "word": "and",
-        "startSec": 52.965,
-        "endSec": 53.214
-      },
-      {
-        "word": "repair",
-        "startSec": 53.214,
-        "endSec": 53.713
+        "startSec": 47.936,
+        "endSec": 48.293
       },
       {
         "word": "—",
-        "startSec": 53.713,
-        "endSec": 53.879
-      },
-      {
-        "word": "one",
-        "startSec": 53.879,
-        "endSec": 54.129
+        "startSec": 48.293,
+        "endSec": 48.437
       }
     ]
   },
   {
-    "startSec": 54.129,
-    "endSec": 56.956,
+    "startSec": 48.437,
+    "endSec": 50.654,
     "words": [
       {
-        "word": "connected",
-        "startSec": 54.129,
-        "endSec": 54.877
+        "word": "and",
+        "startSec": 48.437,
+        "endSec": 48.651
       },
       {
-        "word": "system.",
-        "startSec": 54.877,
-        "endSec": 55.459
+        "word": "watch",
+        "startSec": 48.651,
+        "endSec": 49.009
       },
       {
-        "word": "Your",
-        "startSec": 55.459,
-        "endSec": 55.792
+        "word": "your",
+        "startSec": 49.009,
+        "endSec": 49.295
       },
       {
-        "word": "turn",
-        "startSec": 55.792,
-        "endSec": 56.124
+        "word": "whole",
+        "startSec": 49.295,
+        "endSec": 49.653
       },
       {
-        "word": "to",
-        "startSec": 56.124,
-        "endSec": 56.291
+        "word": "system",
+        "startSec": 49.653,
+        "endSec": 50.082
       },
       {
         "word": "rebuild.",
-        "startSec": 56.291,
-        "endSec": 56.956
-      }
-    ]
-  },
-  {
-    "startSec": 56.956,
-    "endSec": 59.533,
-    "words": [
-      {
-        "word": "Save",
-        "startSec": 56.956,
-        "endSec": 57.288
-      },
-      {
-        "word": "this",
-        "startSec": 57.288,
-        "endSec": 57.621
-      },
-      {
-        "word": "blueprint",
-        "startSec": 57.621,
-        "endSec": 58.369
-      },
-      {
-        "word": "and",
-        "startSec": 58.369,
-        "endSec": 58.619
-      },
-      {
-        "word": "start",
-        "startSec": 58.619,
-        "endSec": 59.034
-      },
-      {
-        "word": "today.",
-        "startSec": 59.034,
-        "endSec": 59.533
+        "startSec": 50.082,
+        "endSec": 50.654
       }
     ]
   }
