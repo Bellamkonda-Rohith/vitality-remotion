@@ -6,8 +6,10 @@ const compId = process.argv[2] || "VitalityReels";
 const outDir = path.resolve("out/squint");
 fs.mkdirSync(outDir, { recursive: true });
 
-// 12 evenly spaced keyframes across 1800 frames
-const frames = Array.from({ length: 12 }, (_, i) => Math.min(1790, i * 155));
+const beatTimings = JSON.parse(fs.readFileSync(path.resolve("src/data/beatTimings.json"), "utf8"));
+const maxFrame = Math.max(12, (beatTimings.totalFrames || 1500) - 5);
+const step = Math.floor(maxFrame / 11);
+const frames = Array.from({ length: 12 }, (_, i) => Math.min(maxFrame, i * step));
 
 for (let i = 0; i < frames.length; i++) {
   const f = frames[i];

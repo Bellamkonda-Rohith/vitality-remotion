@@ -1,7 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { VitalityVideo } from "./VitalityVideo";
-import timing from "./data/timing.json";
+import timing from "./data/beatTimings.json";
 
 export const RemotionRoot: React.FC = () => {
   return (
