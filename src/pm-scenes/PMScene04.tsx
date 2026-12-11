@@ -1,21 +1,37 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { PM_COLORS } from "../styles/tokens";
 import { FONT_MONO, FONT_SANS } from "../styles/fonts";
+import { OrangeCore } from "../components/OrangeCore";
 import beatTimings from "../data/beatTimings.json";
 
 export const PMScene04: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const isPortrait = height > width;
-  const cues = beatTimings.scenes[3].cues;
+  const s4 = beatTimings.scenes[3];
+  const cues = s4.cues;
 
-  const wPop = spring({ frame: Math.max(0, frame - cues.weights), fps, config: { damping: 16, stiffness: 220 } });
-  const kPop = spring({ frame: Math.max(0, frame - cues.walk), fps, config: { damping: 16, stiffness: 220 } });
-  const rPop = spring({ frame: Math.max(0, frame - cues.rinse), fps, config: { damping: 16, stiffness: 220 } });
+  const entryScale = interpolate(frame, [0, 12], [0.88, 1], { extrapolateRight: "clamp" });
+  const flattenToHorizon = interpolate(frame, [s4.durationFrames - 14, s4.durationFrames], [1, 0.12], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
-  const irisScale = 1 + Math.sin(frame * 0.14) * 0.05;
-  const ringRot = interpolate(frame, [0, 300], [0, 45]);
+  const wPop = spring({ frame: Math.max(0, frame - cues.weights), fps, config: { damping: 14, stiffness: 240 } });
+  const kPop = spring({ frame: Math.max(0, frame - cues.walk), fps, config: { damping: 14, stiffness: 240 } });
+  const rPop = spring({ frame: Math.max(0, frame - cues.rinse), fps, config: { damping: 14, stiffness: 240 } });
+
+  const particles = useMemo(
+    () =>
+      Array.from({ length: 24 }, (_, i) => ({
+        ring: i % 3,
+        offset: (i / 24) * Math.PI * 2,
+        speed: 0.04 + (i % 3) * 0.015,
+        isOrange: i % 2 === 0,
+      })),
+    []
+  );
 
   const metrics = [
     { code: "FLOW_01", label: "3x / wk Resistance", sub: "Lean muscle & hormone drive", pop: wPop },
@@ -33,58 +49,80 @@ export const PMScene04: React.FC = () => {
         overflow: "hidden",
       }}
     >
-      {/* @monokern-style Concentric Neon Iris Rings */}
       <div
         style={{
           display: "flex",
           flexDirection: isPortrait ? "column" : "row",
           alignItems: "center",
           justifyContent: "center",
-          gap: isPortrait ? 34 : 68,
+          gap: isPortrait ? 34 : 72,
           width: "100%",
-          maxWidth: 1180,
+          maxWidth: 1280,
+          transform: `scale(${entryScale})`,
         }}
       >
+        {/* Dimensional 3D Perspective Circulatory Rings + Flowing Particles */}
         <div
           style={{
             position: "relative",
-            width: isPortrait ? 340 : 380,
-            height: isPortrait ? 240 : 280,
+            width: isPortrait ? 380 : 480,
+            height: isPortrait ? 260 : 380,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            transform: `scale(${irisScale})`,
+            transform: `scaleY(${flattenToHorizon})`,
           }}
         >
-          <svg width="380" height="260" viewBox="-190 -130 380 260" style={{ overflow: "visible" }}>
-            {[1, 2, 3, 4, 5].map((ring) => {
-              const rx = 50 + ring * 26;
-              const ry = 26 + ring * 15;
-              const stroke =
-                ring === 2 ? PM_COLORS.orange : ring === 4 ? "#38BDF8" : "rgba(255,255,255,0.28)";
+          <svg
+            width="460"
+            height="360"
+            viewBox="-230 -180 460 360"
+            style={{
+              overflow: "visible",
+              transform: "perspective(900px) rotateX(52deg) rotateY(-12deg)",
+            }}
+          >
+            {[82, 134, 188].map((r, idx) => (
+              <circle
+                key={r}
+                cx="0"
+                cy="0"
+                r={r}
+                fill="none"
+                stroke={idx === 1 ? PM_COLORS.orange : "rgba(255,255,255,0.28)"}
+                strokeWidth={idx === 1 ? 3 : 1.5}
+                strokeDasharray={idx === 2 ? "8 8" : undefined}
+                style={idx === 1 ? { filter: "drop-shadow(0 0 14px rgba(249,115,22,0.8))" } : undefined}
+              />
+            ))}
+
+            {/* 24 Flowing Vascular Particles */}
+            {particles.map((p, i) => {
+              const r = p.ring === 0 ? 82 : p.ring === 1 ? 134 : 188;
+              const theta = p.offset + frame * p.speed;
+              const px = Math.cos(theta) * r;
+              const py = Math.sin(theta) * r;
               return (
-                <ellipse
-                  key={ring}
-                  cx="0"
-                  cy="0"
-                  rx={rx}
-                  ry={ry}
-                  fill="none"
-                  stroke={stroke}
-                  strokeWidth={ring === 2 ? 3 : 1.5}
-                  transform={`rotate(${(ring % 2 === 0 ? 1 : -1) * ringRot * 0.25})`}
-                  style={ring === 2 ? { filter: "drop-shadow(0 0 12px rgba(249,115,22,0.8))" } : undefined}
+                <circle
+                  key={i}
+                  cx={px}
+                  cy={py}
+                  r={p.isOrange ? 4.5 : 3}
+                  fill={p.isOrange ? PM_COLORS.orange : "#FFFFFF"}
+                  opacity={0.9}
                 />
               );
             })}
-            <circle cx="0" cy="0" r="24" fill={PM_COLORS.orange} opacity="0.9" />
-            <circle cx="0" cy="0" r="10" fill={PM_COLORS.black} />
           </svg>
+          <div style={{ position: "absolute" }}>
+            <OrangeCore size={64} rotationDeg={frame * 2.5} />
+          </div>
         </div>
 
+        {/* Connected Telemetry Stack */}
         <div style={{ flex: 1, width: "100%", display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: PM_COLORS.orange, letterSpacing: "0.08em" }}>
-            02 · BLOOD FLOW TELEMETRY
+            02 · CIRCULATION &amp; BLOOD FLOW
           </div>
 
           {metrics.map((m) => (
@@ -93,22 +131,22 @@ export const PMScene04: React.FC = () => {
               style={{
                 backgroundColor: "#0A0A0A",
                 border: `1.5px solid ${m.pop > 0.5 ? PM_COLORS.orange : "#262626"}`,
-                borderRadius: 16,
-                padding: "18px 22px",
+                borderRadius: 18,
+                padding: "20px 26px",
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
                 gap: 16,
-                transform: `translateX(${(1 - m.pop) * 28}px)`,
+                transform: `perspective(800px) rotateY(${(1 - m.pop) * 12}deg) translateX(${(1 - m.pop) * 28}px)`,
                 opacity: 0.3 + 0.7 * m.pop,
               }}
             >
               <div>
-                <div style={{ fontFamily: FONT_MONO, fontSize: 13, color: PM_COLORS.orange }}>{m.code}</div>
-                <div style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 26, color: PM_COLORS.bg }}>
+                <div style={{ fontFamily: FONT_MONO, fontSize: 14, color: PM_COLORS.orange }}>{m.code}</div>
+                <div style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 28, color: PM_COLORS.bg }}>
                   {m.label}
                 </div>
-                <div style={{ fontFamily: FONT_SANS, fontSize: 16, color: "#A3A3A3" }}>{m.sub}</div>
+                <div style={{ fontFamily: FONT_SANS, fontSize: 17, color: "#A3A3A3" }}>{m.sub}</div>
               </div>
               <div
                 style={{
@@ -116,7 +154,7 @@ export const PMScene04: React.FC = () => {
                   height: 14,
                   borderRadius: 999,
                   backgroundColor: m.pop > 0.5 ? PM_COLORS.orange : "#404040",
-                  boxShadow: m.pop > 0.5 ? "0 0 14px #F97316" : "none",
+                  boxShadow: m.pop > 0.5 ? "0 0 16px #F97316" : "none",
                 }}
               />
             </div>

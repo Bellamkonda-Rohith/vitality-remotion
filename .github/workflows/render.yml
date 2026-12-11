@@ -50,25 +50,19 @@ jobs:
           fi
           node scripts/sync_captions.mjs
 
-      - name: Generate 4x3 Squint-Test contact sheet (PromptMotionReels)
-        run: node scripts/squint_test.mjs PromptMotionReels
-
-      - name: Render PromptMotion 9:16 Reels MP4 (1080x1920) & normalize to -14 LUFS
-        run: |
-          npx remotion render src/index.ts PromptMotionReels out/prompt-motion-9x16-raw.mp4 --concurrency=2
-          ffmpeg -y -i out/prompt-motion-9x16-raw.mp4 -c:v copy -af "loudnorm=I=-14:TP=-1.0:LRA=9" -c:a aac -b:a 320k -movflags +faststart out/prompt-motion-9x16.mp4
+      - name: Generate 4x3 Squint-Test contact sheet (PromptMotionYouTube)
+        run: node scripts/squint_test.mjs PromptMotionYouTube
 
       - name: Render PromptMotion 16:9 YouTube MP4 (1920x1080) & normalize to -14 LUFS
         run: |
           npx remotion render src/index.ts PromptMotionYouTube out/prompt-motion-16x9-raw.mp4 --concurrency=2
           ffmpeg -y -i out/prompt-motion-16x9-raw.mp4 -c:v copy -af "loudnorm=I=-14:TP=-1.0:LRA=9" -c:a aac -b:a 320k -movflags +faststart out/prompt-motion-16x9.mp4
 
-      - name: Upload PromptMotion Squint Test & Final MP4s
+      - name: Upload PromptMotion 16:9 Squint Test & Final MP4
         uses: actions/upload-artifact@v4
         with:
-          name: prompt-motion-output
+          name: prompt-motion-16x9-output
           path: |
             out/squint_test_board.png
-            out/prompt-motion-9x16.mp4
             out/prompt-motion-16x9.mp4
           retention-days: 1

@@ -35,6 +35,7 @@ export const PromptMotionVideo: React.FC = () => {
   const s6 = beatTimings.scenes[5];
 
   const sfxCues: Array<{ frame: number; file: string; vol: number }> = [
+    { frame: 2, file: "sfx/deep_sub_swell.wav", vol: 0.14 },
     { frame: s1.cues.creams, file: "sfx/crisp_ui_pop.wav", vol: 0.15 },
     { frame: s1.cues.skin, file: "sfx/paper_whoosh.wav", vol: 0.13 },
     { frame: s2.startFrame + s2.cues.sugar, file: "sfx/crisp_ui_pop.wav", vol: 0.14 },

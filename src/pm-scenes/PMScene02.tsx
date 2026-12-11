@@ -1,19 +1,33 @@
 import React from "react";
-import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { PM_COLORS, SHADOWS } from "../styles/tokens";
 import { FONT_MONO, FONT_SANS } from "../styles/fonts";
+import { OrangeCore } from "../components/OrangeCore";
 import beatTimings from "../data/beatTimings.json";
 
 export const PMScene02: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const isPortrait = height > width;
-  const cues = beatTimings.scenes[1].cues;
+  const s2 = beatTimings.scenes[1];
+  const cues = s2.cues;
 
-  const sugarPop = spring({ frame: Math.max(0, frame - cues.sugar), fps, config: { damping: 15, stiffness: 240 } });
-  const sitPop = spring({ frame: Math.max(0, frame - cues.sitting), fps, config: { damping: 15, stiffness: 240 } });
-  const crashPop = spring({ frame: Math.max(0, frame - cues.skinBreak), fps, config: { damping: 16, stiffness: 220 } });
-  const pulse = frame >= cues.energy ? 1 + Math.sin((frame - cues.energy) * 0.45) * 0.03 : 1;
+  // Pick up leftward momentum from Scene 1
+  const entryX = interpolate(frame, [0, 14], [140, 0], { extrapolateRight: "clamp" });
+  const exitX = interpolate(frame, [s2.durationFrames - 12, s2.durationFrames], [0, -140], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // Animated laser scanline sweeping across the diagnostic window
+  const scanProgress = interpolate(frame, [6, cues.skinBreak + 10], [0, 100], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  const sugarPop = spring({ frame: Math.max(0, frame - cues.sugar), fps, config: { damping: 14, stiffness: 250 } });
+  const sitPop = spring({ frame: Math.max(0, frame - cues.sitting), fps, config: { damping: 14, stiffness: 250 } });
+  const crashPop = spring({ frame: Math.max(0, frame - cues.skinBreak), fps, config: { damping: 15, stiffness: 230 } });
 
   return (
     <AbsoluteFill
@@ -21,15 +35,15 @@ export const PMScene02: React.FC = () => {
         backgroundColor: PM_COLORS.surface,
         justifyContent: "center",
         alignItems: "center",
-        padding: isPortrait ? "90px 44px 250px" : "60px 90px 140px",
+        padding: isPortrait ? "90px 44px 250px" : "54px 96px 135px",
       }}
     >
-      {/* Subtle Swiss Grid */}
+      {/* Swiss Blueprint Grid */}
       <AbsoluteFill
         style={{
           backgroundImage: `linear-gradient(to right, ${PM_COLORS.border} 1px, transparent 1px), linear-gradient(to bottom, ${PM_COLORS.border} 1px, transparent 1px)`,
           backgroundSize: "48px 48px",
-          opacity: 0.7,
+          opacity: 0.75,
           pointerEvents: "none",
         }}
       />
@@ -37,17 +51,18 @@ export const PMScene02: React.FC = () => {
       <div
         style={{
           width: "100%",
-          maxWidth: 1020,
+          maxWidth: 1180,
           display: "flex",
           flexDirection: "column",
           gap: 24,
           zIndex: 1,
-          transform: `scale(${pulse})`,
+          transform: `translateX(${entryX + exitX}px)`,
         }}
       >
-        {/* Top OS Window Header */}
+        {/* Scanning Diagnostic Header Window */}
         <div
           style={{
+            position: "relative",
             backgroundColor: PM_COLORS.bg,
             border: `2.5px solid ${PM_COLORS.ink}`,
             boxShadow: SHADOWS.brutal,
@@ -55,43 +70,57 @@ export const PMScene02: React.FC = () => {
             overflow: "hidden",
           }}
         >
+          {/* Moving Laser Scanline */}
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              left: `${scanProgress}%`,
+              width: 4,
+              backgroundColor: PM_COLORS.orange,
+              boxShadow: "0 0 24px 6px rgba(249, 115, 22, 0.55)",
+              opacity: scanProgress < 99 ? 1 : 0,
+              zIndex: 3,
+            }}
+          />
+
           <div
             style={{
               backgroundColor: PM_COLORS.ink,
               color: PM_COLORS.bg,
-              padding: "12px 22px",
+              padding: "12px 24px",
               display: "flex",
               justifyContent: "space-between",
+              alignItems: "center",
               fontFamily: FONT_MONO,
               fontSize: 18,
             }}
           >
-            <span>DIAGNOSTIC.EXE</span>
-            <span style={{ color: PM_COLORS.orange }}>[ALERT]</span>
+            <span>DIAGNOSTIC.EXE · SCANNING</span>
+            <span style={{ color: PM_COLORS.orange }}>
+              {scanProgress < 98 ? `${Math.round(scanProgress)}%` : "[2 ANOMALIES DETECTED]"}
+            </span>
           </div>
-          <div style={{ padding: "26px 28px" }}>
+
+          <div style={{ padding: "26px 32px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div
               style={{
                 fontFamily: FONT_SANS,
                 fontWeight: 800,
-                fontSize: isPortrait ? 46 : 54,
+                fontSize: isPortrait ? 44 : 56,
                 letterSpacing: "-0.03em",
                 color: PM_COLORS.ink,
               }}
             >
               What&apos;s actually <span style={{ color: PM_COLORS.destructive }}>breaking?</span>
             </div>
+            <OrangeCore size={56} rotationDeg={frame * 3} />
           </div>
         </div>
 
-        {/* 2 Neo-Brutalist Trigger Cards */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: isPortrait ? "column" : "row",
-            gap: 20,
-          }}
-        >
+        {/* Animated SVG Connector Lines from Scanner to Error Cards */}
+        <div style={{ position: "relative", display: "flex", flexDirection: isPortrait ? "column" : "row", gap: 24 }}>
           <div
             style={{
               flex: 1,
@@ -99,15 +128,15 @@ export const PMScene02: React.FC = () => {
               border: `2.5px solid ${PM_COLORS.ink}`,
               boxShadow: SHADOWS.brutal,
               borderRadius: 18,
-              padding: "22px 24px",
+              padding: "24px 28px",
               opacity: sugarPop,
-              transform: `translateY(${(1 - sugarPop) * 20}px)`,
+              transform: `perspective(800px) rotateX(${(1 - sugarPop) * 18}deg) translateY(${(1 - sugarPop) * 20}px)`,
             }}
           >
             <div style={{ fontFamily: FONT_MONO, fontSize: 16, color: PM_COLORS.orange, fontWeight: 700 }}>
-              ERR_01 · FUEL
+              ERR_01 · FUEL DEFICIT
             </div>
-            <div style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 30, color: PM_COLORS.ink, marginTop: 6 }}>
+            <div style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 32, color: PM_COLORS.ink, marginTop: 6 }}>
               Sugar Spikes &amp; Low Water
             </div>
           </div>
@@ -119,21 +148,21 @@ export const PMScene02: React.FC = () => {
               border: `2.5px solid ${PM_COLORS.ink}`,
               boxShadow: SHADOWS.brutal,
               borderRadius: 18,
-              padding: "22px 24px",
+              padding: "24px 28px",
               opacity: sitPop,
-              transform: `translateY(${(1 - sitPop) * 20}px)`,
+              transform: `perspective(800px) rotateX(${(1 - sitPop) * 18}deg) translateY(${(1 - sitPop) * 20}px)`,
             }}
           >
             <div style={{ fontFamily: FONT_MONO, fontSize: 16, color: PM_COLORS.destructive, fontWeight: 700 }}>
-              ERR_02 · FLOW
+              ERR_02 · FLOW STAGNATION
             </div>
-            <div style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 30, color: PM_COLORS.ink, marginTop: 6 }}>
+            <div style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 32, color: PM_COLORS.ink, marginTop: 6 }}>
               Sitting All Day
             </div>
           </div>
         </div>
 
-        {/* Bottom Crash Strip */}
+        {/* System Crash Output */}
         <div
           style={{
             backgroundColor: PM_COLORS.ink,
@@ -141,20 +170,16 @@ export const PMScene02: React.FC = () => {
             border: `2.5px solid ${PM_COLORS.ink}`,
             boxShadow: SHADOWS.brutal,
             borderRadius: 18,
-            padding: "20px 26px",
+            padding: "20px 28px",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            flexWrap: "wrap",
-            gap: 12,
             opacity: crashPop,
             transform: `scale(${0.92 + 0.08 * crashPop})`,
           }}
         >
-          <span style={{ fontFamily: FONT_MONO, fontSize: 20, color: PM_COLORS.orange }}>
-            OUTPUT:
-          </span>
-          <span style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 26 }}>
+          <span style={{ fontFamily: FONT_MONO, fontSize: 20, color: PM_COLORS.orange }}>SYSTEM_IMPACT:</span>
+          <span style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 28 }}>
             Breakouts · Hair Thinning · Energy Crash
           </span>
         </div>

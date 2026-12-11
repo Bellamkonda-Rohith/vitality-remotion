@@ -2,6 +2,8 @@ import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { PM_COLORS, SHADOWS } from "../styles/tokens";
 import { FONT_MONO, FONT_ORBITRON, FONT_SANS } from "../styles/fonts";
+import { KineticText } from "../components/KineticText";
+import { OrangeCore } from "../components/OrangeCore";
 import beatTimings from "../data/beatTimings.json";
 
 export const PMScene06: React.FC = () => {
@@ -11,15 +13,18 @@ export const PMScene06: React.FC = () => {
   const cues = beatTimings.scenes[5].cues;
 
   const cutToOutro = frame >= Math.max(76, cues.rebuild - 6);
-  const stackPop = spring({ frame: Math.max(0, frame - cues.stack), fps, config: { damping: 18, stiffness: 190 } });
+  const stackPop = spring({ frame: Math.max(0, frame - cues.stack), fps, config: { damping: 16, stiffness: 200 } });
   const outroPop = spring({
     frame: Math.max(0, frame - Math.max(76, cues.rebuild - 6)),
     fps,
-    config: { damping: 16, stiffness: 210 },
+    config: { damping: 14, stiffness: 220 },
   });
 
-  const scrollUp = interpolate(frame, [0, 90], [0, -80]);
-  const scrollDown = interpolate(frame, [0, 90], [-80, 0]);
+  const pillars = [
+    { num: "01", title: "FUEL", desc: "Protein · Fiber · 3L Water", offset: -1 },
+    { num: "02", title: "FLOW", desc: "3x Weights · 30m Walk", offset: 0 },
+    { num: "03", title: "REPAIR", desc: "7–8h Deep Sleep", offset: 1 },
+  ];
 
   return (
     <AbsoluteFill
@@ -27,117 +32,125 @@ export const PMScene06: React.FC = () => {
         backgroundColor: cutToOutro ? PM_COLORS.bg : PM_COLORS.orange,
         justifyContent: "center",
         alignItems: "center",
-        padding: isPortrait ? "86px 40px 250px" : "54px 80px 135px",
+        padding: isPortrait ? "86px 40px 250px" : "54px 86px 135px",
         overflow: "hidden",
       }}
     >
-      {/* Part A: Prompt-Motion Dual-Direction Marquee Wall inside Brand Orange */}
+      {/* Part A: Unified 3-Pillar Assembly Around the Orange Core */}
       {!cutToOutro && (
         <div
           style={{
             width: "100%",
-            maxWidth: 1120,
+            maxWidth: 1180,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: 28,
-            opacity: stackPop,
+            gap: 32,
           }}
         >
-          <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: PM_COLORS.bg, letterSpacing: "0.08em" }}>
-            DAILY STACK · 01 + 02 + 03
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <div style={{ backgroundColor: PM_COLORS.black, borderRadius: 999, padding: 10 }}>
+              <OrangeCore size={42} rotationDeg={frame * 3} glow={false} />
+            </div>
+            <span style={{ fontFamily: FONT_MONO, fontSize: 20, color: PM_COLORS.bg, fontWeight: 700, letterSpacing: "0.08em" }}>
+              UNIFIED SYSTEM · 01 + 02 + 03
+            </span>
           </div>
 
           <div
             style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr 1fr",
-              gap: 16,
+              display: "flex",
+              flexDirection: isPortrait ? "column" : "row",
+              gap: 22,
               width: "100%",
-              height: isPortrait ? 440 : 340,
-              overflow: "hidden",
-              maskImage: "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
-              WebkitMaskImage: "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+              justifyContent: "center",
             }}
           >
-            {[
-              { dir: scrollUp, items: ["01 · FUEL", "Protein", "Millets", "3L Water"] },
-              { dir: scrollDown, items: ["02 · FLOW", "3x Weights", "30m Walk", "Rinse"] },
-              { dir: scrollUp, items: ["03 · REPAIR", "7–8h Sleep", "Collagen", "Hair"] },
-            ].map((col, cIdx) => (
-              <div key={cIdx} style={{ display: "flex", flexDirection: "column", gap: 14, transform: `translateY(${col.dir}px)` }}>
-                {[...col.items, ...col.items].map((txt, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      backgroundColor: idx % 4 === 0 ? PM_COLORS.ink : PM_COLORS.bg,
-                      color: idx % 4 === 0 ? PM_COLORS.bg : PM_COLORS.ink,
-                      borderRadius: 18,
-                      padding: "24px 16px",
-                      textAlign: "center",
-                      fontFamily: FONT_SANS,
-                      fontWeight: 800,
-                      fontSize: isPortrait ? 24 : 26,
-                    }}
-                  >
-                    {txt}
+            {pillars.map((p, idx) => {
+              const pSpring = spring({
+                frame: Math.max(0, frame - (cues.stack + idx * 6)),
+                fps,
+                config: { damping: 14, stiffness: 220 },
+              });
+              const slideX = interpolate(pSpring, [0, 1], [p.offset * 140, 0]);
+              return (
+                <div
+                  key={p.num}
+                  style={{
+                    flex: 1,
+                    backgroundColor: PM_COLORS.ink,
+                    color: PM_COLORS.bg,
+                    borderRadius: 24,
+                    padding: "32px 26px",
+                    textAlign: "center",
+                    transform: `translateX(${slideX}px) scale(${0.86 + 0.14 * pSpring})`,
+                    opacity: stackPop,
+                  }}
+                >
+                  <div style={{ fontFamily: FONT_MONO, fontSize: 16, color: PM_COLORS.orange, fontWeight: 700 }}>
+                    PILLAR {p.num}
                   </div>
-                ))}
-              </div>
-            ))}
+                  <div style={{ fontFamily: FONT_SANS, fontWeight: 800, fontSize: 38, margin: "8px 0" }}>
+                    {p.title}
+                  </div>
+                  <div style={{ fontFamily: FONT_SANS, fontSize: 19, color: "#D4D4D4" }}>{p.desc}</div>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
 
-      {/* Part B: Clean Swiss Gallery White Outro */}
+      {/* Part B: Clean, High-Contrast CTA */}
       {cutToOutro && (
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: 26,
+            gap: 28,
             transform: `scale(${0.9 + 0.1 * outroPop})`,
             opacity: outroPop,
             textAlign: "center",
           }}
         >
-          <div
-            style={{
-              backgroundColor: PM_COLORS.orange,
-              color: PM_COLORS.bg,
-              borderRadius: 999,
-              padding: "10px 26px",
-              fontFamily: FONT_ORBITRON,
-              fontWeight: 900,
-              fontSize: 22,
-              boxShadow: SHADOWS.orangeGlow,
-            }}
-          >
-            ▶ SYSTEM PRO
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <OrangeCore size={52} rotationDeg={frame * 2} />
+            <div
+              style={{
+                backgroundColor: PM_COLORS.orange,
+                color: PM_COLORS.bg,
+                borderRadius: 999,
+                padding: "10px 26px",
+                fontFamily: FONT_ORBITRON,
+                fontWeight: 900,
+                fontSize: 22,
+                boxShadow: SHADOWS.orangeGlow,
+              }}
+            >
+              ▶ SYSTEM PRO
+            </div>
           </div>
 
-          <div
-            style={{
-              fontFamily: FONT_SANS,
-              fontWeight: 800,
-              fontSize: isPortrait ? 60 : 72,
-              letterSpacing: "-0.035em",
-              color: PM_COLORS.ink,
-            }}
-          >
-            Your turn to <span style={{ color: PM_COLORS.orange }}>rebuild.</span>
-          </div>
+          <KineticText
+            text="Your turn to rebuild."
+            startFrame={Math.max(76, cues.rebuild - 6)}
+            stagger={1.2}
+            fontSize={isPortrait ? 58 : 78}
+            color={PM_COLORS.ink}
+            highlightWord="rebuild"
+            highlightColor={PM_COLORS.orange}
+          />
 
           <div
             style={{
               backgroundColor: PM_COLORS.ink,
               color: PM_COLORS.bg,
               borderRadius: 999,
-              padding: "16px 36px",
+              padding: "18px 42px",
               fontFamily: FONT_SANS,
-              fontWeight: 700,
-              fontSize: 25,
+              fontWeight: 800,
+              fontSize: 26,
             }}
           >
             Save this blueprint ↗
