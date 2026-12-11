@@ -17,9 +17,24 @@ export const COLORS = {
   white: "#FFFFFF",
 } as const;
 
+export const PM_COLORS = {
+  bg: "#FFFFFF",
+  surface: "#F2F2F2",
+  ink: "#111111",
+  black: "#000000",
+  muted: "#6B6B6B",
+  border: "#E5E5E5",
+  orange: "#F97316",
+  brandOrange: "#FE6E00",
+  orangeWash: "#FFF7ED",
+  destructive: "#E40014",
+} as const;
+
 export const SHADOWS = {
   card: "0 20px 50px rgba(15, 23, 42, 0.07), 0 4px 12px rgba(15, 23, 42, 0.03)",
   blueGlow: "0 0 60px rgba(46, 91, 255, 0.45)",
+  brutal: "6px 6px 0px #111111",
+  orangeGlow: "0 0 50px rgba(249, 115, 22, 0.45)",
 } as const;
 
 export const SPRING_CONFIGS = {
