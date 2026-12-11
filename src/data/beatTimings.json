@@ -1,0 +1,1136 @@
+{
+  "fps": 30,
+  "totalFrames": 1800,
+  "scenes": [
+    {
+      "id": "Scene01",
+      "audioFile": "audio/vo_01.wav",
+      "startFrame": 0,
+      "durationFrames": 180,
+      "voOffsetFrames": 4,
+      "voDurationSec": 5.5,
+      "vo": "Expensive creams won't fix a tired system. Clean skin, strong hair, and a fit body are built from the inside.",
+      "cues": {
+        "creams": 20,
+        "system": 58,
+        "skin": 79,
+        "inside": 156
+      },
+      "words": [
+        {
+          "word": "Expensive",
+          "startSec": 0.133,
+          "endSec": 0.671,
+          "localStartFrame": 4,
+          "localEndFrame": 20
+        },
+        {
+          "word": "creams",
+          "startSec": 0.671,
+          "endSec": 1.03,
+          "localStartFrame": 20,
+          "localEndFrame": 31
+        },
+        {
+          "word": "won't",
+          "startSec": 1.03,
+          "endSec": 1.329,
+          "localStartFrame": 31,
+          "localEndFrame": 40
+        },
+        {
+          "word": "fix",
+          "startSec": 1.329,
+          "endSec": 1.508,
+          "localStartFrame": 40,
+          "localEndFrame": 45
+        },
+        {
+          "word": "a",
+          "startSec": 1.508,
+          "endSec": 1.628,
+          "localStartFrame": 45,
+          "localEndFrame": 49
+        },
+        {
+          "word": "tired",
+          "startSec": 1.628,
+          "endSec": 1.927,
+          "localStartFrame": 49,
+          "localEndFrame": 58
+        },
+        {
+          "word": "system.",
+          "startSec": 1.927,
+          "endSec": 2.345,
+          "localStartFrame": 58,
+          "localEndFrame": 70
+        },
+        {
+          "word": "Clean",
+          "startSec": 2.345,
+          "endSec": 2.644,
+          "localStartFrame": 70,
+          "localEndFrame": 79
+        },
+        {
+          "word": "skin,",
+          "startSec": 2.644,
+          "endSec": 2.943,
+          "localStartFrame": 79,
+          "localEndFrame": 88
+        },
+        {
+          "word": "strong",
+          "startSec": 2.943,
+          "endSec": 3.302,
+          "localStartFrame": 88,
+          "localEndFrame": 99
+        },
+        {
+          "word": "hair,",
+          "startSec": 3.302,
+          "endSec": 3.601,
+          "localStartFrame": 99,
+          "localEndFrame": 108
+        },
+        {
+          "word": "and",
+          "startSec": 3.601,
+          "endSec": 3.78,
+          "localStartFrame": 108,
+          "localEndFrame": 113
+        },
+        {
+          "word": "a",
+          "startSec": 3.78,
+          "endSec": 3.9,
+          "localStartFrame": 113,
+          "localEndFrame": 117
+        },
+        {
+          "word": "fit",
+          "startSec": 3.9,
+          "endSec": 4.079,
+          "localStartFrame": 117,
+          "localEndFrame": 122
+        },
+        {
+          "word": "body",
+          "startSec": 4.079,
+          "endSec": 4.318,
+          "localStartFrame": 122,
+          "localEndFrame": 130
+        },
+        {
+          "word": "are",
+          "startSec": 4.318,
+          "endSec": 4.497,
+          "localStartFrame": 130,
+          "localEndFrame": 135
+        },
+        {
+          "word": "built",
+          "startSec": 4.497,
+          "endSec": 4.796,
+          "localStartFrame": 135,
+          "localEndFrame": 144
+        },
+        {
+          "word": "from",
+          "startSec": 4.796,
+          "endSec": 5.036,
+          "localStartFrame": 144,
+          "localEndFrame": 151
+        },
+        {
+          "word": "the",
+          "startSec": 5.036,
+          "endSec": 5.215,
+          "localStartFrame": 151,
+          "localEndFrame": 156
+        },
+        {
+          "word": "inside.",
+          "startSec": 5.215,
+          "endSec": 5.633,
+          "localStartFrame": 156,
+          "localEndFrame": 169
+        }
+      ]
+    },
+    {
+      "id": "Scene02",
+      "audioFile": "audio/vo_02.wav",
+      "startFrame": 180,
+      "durationFrames": 240,
+      "voOffsetFrames": 4,
+      "voDurationSec": 7.4,
+      "vo": "When you run on sugar spikes, low water, and sitting all day, your skin breaks out, hair thins, and energy crashes.",
+      "cues": {
+        "sugar": 32,
+        "sitting": 88,
+        "skinBreak": 140,
+        "energy": 207
+      },
+      "words": [
+        {
+          "word": "When",
+          "startSec": 6.133,
+          "endSec": 6.445,
+          "localStartFrame": 4,
+          "localEndFrame": 13
+        },
+        {
+          "word": "you",
+          "startSec": 6.445,
+          "endSec": 6.679,
+          "localStartFrame": 13,
+          "localEndFrame": 20
+        },
+        {
+          "word": "run",
+          "startSec": 6.679,
+          "endSec": 6.912,
+          "localStartFrame": 20,
+          "localEndFrame": 27
+        },
+        {
+          "word": "on",
+          "startSec": 6.912,
+          "endSec": 7.068,
+          "localStartFrame": 27,
+          "localEndFrame": 32
+        },
+        {
+          "word": "sugar",
+          "startSec": 7.068,
+          "endSec": 7.458,
+          "localStartFrame": 32,
+          "localEndFrame": 44
+        },
+        {
+          "word": "spikes,",
+          "startSec": 7.458,
+          "endSec": 8.003,
+          "localStartFrame": 44,
+          "localEndFrame": 60
+        },
+        {
+          "word": "low",
+          "startSec": 8.003,
+          "endSec": 8.236,
+          "localStartFrame": 60,
+          "localEndFrame": 67
+        },
+        {
+          "word": "water,",
+          "startSec": 8.236,
+          "endSec": 8.704,
+          "localStartFrame": 67,
+          "localEndFrame": 81
+        },
+        {
+          "word": "and",
+          "startSec": 8.704,
+          "endSec": 8.938,
+          "localStartFrame": 81,
+          "localEndFrame": 88
+        },
+        {
+          "word": "sitting",
+          "startSec": 8.938,
+          "endSec": 9.483,
+          "localStartFrame": 88,
+          "localEndFrame": 104
+        },
+        {
+          "word": "all",
+          "startSec": 9.483,
+          "endSec": 9.716,
+          "localStartFrame": 104,
+          "localEndFrame": 111
+        },
+        {
+          "word": "day,",
+          "startSec": 9.716,
+          "endSec": 10.028,
+          "localStartFrame": 111,
+          "localEndFrame": 121
+        },
+        {
+          "word": "your",
+          "startSec": 10.028,
+          "endSec": 10.34,
+          "localStartFrame": 121,
+          "localEndFrame": 130
+        },
+        {
+          "word": "skin",
+          "startSec": 10.34,
+          "endSec": 10.651,
+          "localStartFrame": 130,
+          "localEndFrame": 140
+        },
+        {
+          "word": "breaks",
+          "startSec": 10.651,
+          "endSec": 11.119,
+          "localStartFrame": 140,
+          "localEndFrame": 154
+        },
+        {
+          "word": "out,",
+          "startSec": 11.119,
+          "endSec": 11.43,
+          "localStartFrame": 154,
+          "localEndFrame": 163
+        },
+        {
+          "word": "hair",
+          "startSec": 11.43,
+          "endSec": 11.742,
+          "localStartFrame": 163,
+          "localEndFrame": 172
+        },
+        {
+          "word": "thins,",
+          "startSec": 11.742,
+          "endSec": 12.209,
+          "localStartFrame": 172,
+          "localEndFrame": 186
+        },
+        {
+          "word": "and",
+          "startSec": 12.209,
+          "endSec": 12.443,
+          "localStartFrame": 186,
+          "localEndFrame": 193
+        },
+        {
+          "word": "energy",
+          "startSec": 12.443,
+          "endSec": 12.91,
+          "localStartFrame": 193,
+          "localEndFrame": 207
+        },
+        {
+          "word": "crashes.",
+          "startSec": 12.91,
+          "endSec": 13.533,
+          "localStartFrame": 207,
+          "localEndFrame": 226
+        }
+      ]
+    },
+    {
+      "id": "Scene03",
+      "audioFile": "audio/vo_03.wav",
+      "startFrame": 420,
+      "durationFrames": 450,
+      "voOffsetFrames": 4,
+      "voDurationSec": 14.4,
+      "vo": "Start with Pillar One: Fuel. Feed your hair keratin with daily protein, steady your glucose with millets and fiber for clear skin, add healthy fats and zinc for scalp strength, and flush your cells with three liters of water.",
+      "cues": {
+        "fuelStart": 48,
+        "protein": 124,
+        "fiber": 0,
+        "zinc": 295,
+        "water": 422
+      },
+      "words": [
+        {
+          "word": "Start",
+          "startSec": 14.133,
+          "endSec": 14.518,
+          "localStartFrame": 4,
+          "localEndFrame": 16
+        },
+        {
+          "word": "with",
+          "startSec": 14.518,
+          "endSec": 14.826,
+          "localStartFrame": 16,
+          "localEndFrame": 25
+        },
+        {
+          "word": "Pillar",
+          "startSec": 14.826,
+          "endSec": 15.288,
+          "localStartFrame": 25,
+          "localEndFrame": 39
+        },
+        {
+          "word": "One:",
+          "startSec": 15.288,
+          "endSec": 15.596,
+          "localStartFrame": 39,
+          "localEndFrame": 48
+        },
+        {
+          "word": "Fuel.",
+          "startSec": 15.596,
+          "endSec": 15.981,
+          "localStartFrame": 48,
+          "localEndFrame": 59
+        },
+        {
+          "word": "Feed",
+          "startSec": 15.981,
+          "endSec": 16.289,
+          "localStartFrame": 59,
+          "localEndFrame": 69
+        },
+        {
+          "word": "your",
+          "startSec": 16.289,
+          "endSec": 16.598,
+          "localStartFrame": 69,
+          "localEndFrame": 78
+        },
+        {
+          "word": "hair",
+          "startSec": 16.598,
+          "endSec": 16.906,
+          "localStartFrame": 78,
+          "localEndFrame": 87
+        },
+        {
+          "word": "keratin",
+          "startSec": 16.906,
+          "endSec": 17.445,
+          "localStartFrame": 87,
+          "localEndFrame": 103
+        },
+        {
+          "word": "with",
+          "startSec": 17.445,
+          "endSec": 17.753,
+          "localStartFrame": 103,
+          "localEndFrame": 113
+        },
+        {
+          "word": "daily",
+          "startSec": 17.753,
+          "endSec": 18.138,
+          "localStartFrame": 113,
+          "localEndFrame": 124
+        },
+        {
+          "word": "protein,",
+          "startSec": 18.138,
+          "endSec": 18.754,
+          "localStartFrame": 124,
+          "localEndFrame": 143
+        },
+        {
+          "word": "steady",
+          "startSec": 18.754,
+          "endSec": 19.216,
+          "localStartFrame": 143,
+          "localEndFrame": 156
+        },
+        {
+          "word": "your",
+          "startSec": 19.216,
+          "endSec": 19.524,
+          "localStartFrame": 156,
+          "localEndFrame": 166
+        },
+        {
+          "word": "glucose",
+          "startSec": 19.524,
+          "endSec": 20.063,
+          "localStartFrame": 166,
+          "localEndFrame": 182
+        },
+        {
+          "word": "with",
+          "startSec": 20.063,
+          "endSec": 20.371,
+          "localStartFrame": 182,
+          "localEndFrame": 191
+        },
+        {
+          "word": "millets",
+          "startSec": 20.371,
+          "endSec": 20.91,
+          "localStartFrame": 191,
+          "localEndFrame": 207
+        },
+        {
+          "word": "and",
+          "startSec": 20.91,
+          "endSec": 21.141,
+          "localStartFrame": 207,
+          "localEndFrame": 214
+        },
+        {
+          "word": "fiber",
+          "startSec": 21.141,
+          "endSec": 21.526,
+          "localStartFrame": 214,
+          "localEndFrame": 226
+        },
+        {
+          "word": "for",
+          "startSec": 21.526,
+          "endSec": 21.757,
+          "localStartFrame": 226,
+          "localEndFrame": 233
+        },
+        {
+          "word": "clear",
+          "startSec": 21.757,
+          "endSec": 22.142,
+          "localStartFrame": 233,
+          "localEndFrame": 244
+        },
+        {
+          "word": "skin,",
+          "startSec": 22.142,
+          "endSec": 22.527,
+          "localStartFrame": 244,
+          "localEndFrame": 256
+        },
+        {
+          "word": "add",
+          "startSec": 22.527,
+          "endSec": 22.758,
+          "localStartFrame": 256,
+          "localEndFrame": 263
+        },
+        {
+          "word": "healthy",
+          "startSec": 22.758,
+          "endSec": 23.297,
+          "localStartFrame": 263,
+          "localEndFrame": 279
+        },
+        {
+          "word": "fats",
+          "startSec": 23.297,
+          "endSec": 23.605,
+          "localStartFrame": 279,
+          "localEndFrame": 288
+        },
+        {
+          "word": "and",
+          "startSec": 23.605,
+          "endSec": 23.836,
+          "localStartFrame": 288,
+          "localEndFrame": 295
+        },
+        {
+          "word": "zinc",
+          "startSec": 23.836,
+          "endSec": 24.144,
+          "localStartFrame": 295,
+          "localEndFrame": 304
+        },
+        {
+          "word": "for",
+          "startSec": 24.144,
+          "endSec": 24.375,
+          "localStartFrame": 304,
+          "localEndFrame": 311
+        },
+        {
+          "word": "scalp",
+          "startSec": 24.375,
+          "endSec": 24.76,
+          "localStartFrame": 311,
+          "localEndFrame": 323
+        },
+        {
+          "word": "strength,",
+          "startSec": 24.76,
+          "endSec": 25.453,
+          "localStartFrame": 323,
+          "localEndFrame": 344
+        },
+        {
+          "word": "and",
+          "startSec": 25.453,
+          "endSec": 25.684,
+          "localStartFrame": 344,
+          "localEndFrame": 351
+        },
+        {
+          "word": "flush",
+          "startSec": 25.684,
+          "endSec": 26.069,
+          "localStartFrame": 351,
+          "localEndFrame": 362
+        },
+        {
+          "word": "your",
+          "startSec": 26.069,
+          "endSec": 26.377,
+          "localStartFrame": 362,
+          "localEndFrame": 371
+        },
+        {
+          "word": "cells",
+          "startSec": 26.377,
+          "endSec": 26.762,
+          "localStartFrame": 371,
+          "localEndFrame": 383
+        },
+        {
+          "word": "with",
+          "startSec": 26.762,
+          "endSec": 27.07,
+          "localStartFrame": 383,
+          "localEndFrame": 392
+        },
+        {
+          "word": "three",
+          "startSec": 27.07,
+          "endSec": 27.455,
+          "localStartFrame": 392,
+          "localEndFrame": 404
+        },
+        {
+          "word": "liters",
+          "startSec": 27.455,
+          "endSec": 27.917,
+          "localStartFrame": 404,
+          "localEndFrame": 418
+        },
+        {
+          "word": "of",
+          "startSec": 27.917,
+          "endSec": 28.071,
+          "localStartFrame": 418,
+          "localEndFrame": 422
+        },
+        {
+          "word": "water.",
+          "startSec": 28.071,
+          "endSec": 28.533,
+          "localStartFrame": 422,
+          "localEndFrame": 436
+        }
+      ]
+    },
+    {
+      "id": "Scene04",
+      "audioFile": "audio/vo_04.wav",
+      "startFrame": 870,
+      "durationFrames": 360,
+      "voOffsetFrames": 4,
+      "voDurationSec": 11.4,
+      "vo": "Pillar Two: Flow. Lift weights three times a week, walk thirty minutes every single day to boost circulation, and rinse your face right after you sweat.",
+      "cues": {
+        "flowStart": 31,
+        "weights": 55,
+        "walk": 119,
+        "rinse": 260
+      },
+      "words": [
+        {
+          "word": "Pillar",
+          "startSec": 29.133,
+          "endSec": 29.668,
+          "localStartFrame": 4,
+          "localEndFrame": 20
+        },
+        {
+          "word": "Two:",
+          "startSec": 29.668,
+          "endSec": 30.024,
+          "localStartFrame": 20,
+          "localEndFrame": 31
+        },
+        {
+          "word": "Flow.",
+          "startSec": 30.024,
+          "endSec": 30.469,
+          "localStartFrame": 31,
+          "localEndFrame": 44
+        },
+        {
+          "word": "Lift",
+          "startSec": 30.469,
+          "endSec": 30.826,
+          "localStartFrame": 44,
+          "localEndFrame": 55
+        },
+        {
+          "word": "weights",
+          "startSec": 30.826,
+          "endSec": 31.449,
+          "localStartFrame": 55,
+          "localEndFrame": 73
+        },
+        {
+          "word": "three",
+          "startSec": 31.449,
+          "endSec": 31.894,
+          "localStartFrame": 73,
+          "localEndFrame": 87
+        },
+        {
+          "word": "times",
+          "startSec": 31.894,
+          "endSec": 32.34,
+          "localStartFrame": 87,
+          "localEndFrame": 100
+        },
+        {
+          "word": "a",
+          "startSec": 32.34,
+          "endSec": 32.518,
+          "localStartFrame": 100,
+          "localEndFrame": 106
+        },
+        {
+          "word": "week,",
+          "startSec": 32.518,
+          "endSec": 32.963,
+          "localStartFrame": 106,
+          "localEndFrame": 119
+        },
+        {
+          "word": "walk",
+          "startSec": 32.963,
+          "endSec": 33.319,
+          "localStartFrame": 119,
+          "localEndFrame": 130
+        },
+        {
+          "word": "thirty",
+          "startSec": 33.319,
+          "endSec": 33.854,
+          "localStartFrame": 130,
+          "localEndFrame": 146
+        },
+        {
+          "word": "minutes",
+          "startSec": 33.854,
+          "endSec": 34.477,
+          "localStartFrame": 146,
+          "localEndFrame": 164
+        },
+        {
+          "word": "every",
+          "startSec": 34.477,
+          "endSec": 34.922,
+          "localStartFrame": 164,
+          "localEndFrame": 178
+        },
+        {
+          "word": "single",
+          "startSec": 34.922,
+          "endSec": 35.457,
+          "localStartFrame": 178,
+          "localEndFrame": 194
+        },
+        {
+          "word": "day",
+          "startSec": 35.457,
+          "endSec": 35.724,
+          "localStartFrame": 194,
+          "localEndFrame": 202
+        },
+        {
+          "word": "to",
+          "startSec": 35.724,
+          "endSec": 35.902,
+          "localStartFrame": 202,
+          "localEndFrame": 207
+        },
+        {
+          "word": "boost",
+          "startSec": 35.902,
+          "endSec": 36.347,
+          "localStartFrame": 207,
+          "localEndFrame": 220
+        },
+        {
+          "word": "circulation,",
+          "startSec": 36.347,
+          "endSec": 37.416,
+          "localStartFrame": 220,
+          "localEndFrame": 252
+        },
+        {
+          "word": "and",
+          "startSec": 37.416,
+          "endSec": 37.683,
+          "localStartFrame": 252,
+          "localEndFrame": 260
+        },
+        {
+          "word": "rinse",
+          "startSec": 37.683,
+          "endSec": 38.129,
+          "localStartFrame": 260,
+          "localEndFrame": 274
+        },
+        {
+          "word": "your",
+          "startSec": 38.129,
+          "endSec": 38.485,
+          "localStartFrame": 274,
+          "localEndFrame": 285
+        },
+        {
+          "word": "face",
+          "startSec": 38.485,
+          "endSec": 38.841,
+          "localStartFrame": 285,
+          "localEndFrame": 295
+        },
+        {
+          "word": "right",
+          "startSec": 38.841,
+          "endSec": 39.286,
+          "localStartFrame": 295,
+          "localEndFrame": 309
+        },
+        {
+          "word": "after",
+          "startSec": 39.286,
+          "endSec": 39.732,
+          "localStartFrame": 309,
+          "localEndFrame": 322
+        },
+        {
+          "word": "you",
+          "startSec": 39.732,
+          "endSec": 39.999,
+          "localStartFrame": 322,
+          "localEndFrame": 330
+        },
+        {
+          "word": "sweat.",
+          "startSec": 39.999,
+          "endSec": 40.533,
+          "localStartFrame": 330,
+          "localEndFrame": 346
+        }
+      ]
+    },
+    {
+      "id": "Scene05",
+      "audioFile": "audio/vo_05.wav",
+      "startFrame": 1230,
+      "durationFrames": 330,
+      "voOffsetFrames": 4,
+      "voDurationSec": 10.4,
+      "vo": "Pillar Three: Repair. Seven to eight hours of deep sleep is when your body rebuilds collagen, balances hormones, and locks in daily consistency.",
+      "cues": {
+        "sleepStart": 111,
+        "deepRest": 101,
+        "repairs": 0,
+        "hair": 0
+      },
+      "words": [
+        {
+          "word": "Pillar",
+          "startSec": 41.133,
+          "endSec": 41.645,
+          "localStartFrame": 4,
+          "localEndFrame": 19
+        },
+        {
+          "word": "Three:",
+          "startSec": 41.645,
+          "endSec": 42.156,
+          "localStartFrame": 19,
+          "localEndFrame": 35
+        },
+        {
+          "word": "Repair.",
+          "startSec": 42.156,
+          "endSec": 42.753,
+          "localStartFrame": 35,
+          "localEndFrame": 53
+        },
+        {
+          "word": "Seven",
+          "startSec": 42.753,
+          "endSec": 43.179,
+          "localStartFrame": 53,
+          "localEndFrame": 65
+        },
+        {
+          "word": "to",
+          "startSec": 43.179,
+          "endSec": 43.35,
+          "localStartFrame": 65,
+          "localEndFrame": 71
+        },
+        {
+          "word": "eight",
+          "startSec": 43.35,
+          "endSec": 43.776,
+          "localStartFrame": 71,
+          "localEndFrame": 83
+        },
+        {
+          "word": "hours",
+          "startSec": 43.776,
+          "endSec": 44.202,
+          "localStartFrame": 83,
+          "localEndFrame": 96
+        },
+        {
+          "word": "of",
+          "startSec": 44.202,
+          "endSec": 44.373,
+          "localStartFrame": 96,
+          "localEndFrame": 101
+        },
+        {
+          "word": "deep",
+          "startSec": 44.373,
+          "endSec": 44.714,
+          "localStartFrame": 101,
+          "localEndFrame": 111
+        },
+        {
+          "word": "sleep",
+          "startSec": 44.714,
+          "endSec": 45.14,
+          "localStartFrame": 111,
+          "localEndFrame": 124
+        },
+        {
+          "word": "is",
+          "startSec": 45.14,
+          "endSec": 45.31,
+          "localStartFrame": 124,
+          "localEndFrame": 129
+        },
+        {
+          "word": "when",
+          "startSec": 45.31,
+          "endSec": 45.651,
+          "localStartFrame": 129,
+          "localEndFrame": 140
+        },
+        {
+          "word": "your",
+          "startSec": 45.651,
+          "endSec": 45.992,
+          "localStartFrame": 140,
+          "localEndFrame": 150
+        },
+        {
+          "word": "body",
+          "startSec": 45.992,
+          "endSec": 46.333,
+          "localStartFrame": 150,
+          "localEndFrame": 160
+        },
+        {
+          "word": "rebuilds",
+          "startSec": 46.333,
+          "endSec": 47.015,
+          "localStartFrame": 160,
+          "localEndFrame": 180
+        },
+        {
+          "word": "collagen,",
+          "startSec": 47.015,
+          "endSec": 47.783,
+          "localStartFrame": 180,
+          "localEndFrame": 203
+        },
+        {
+          "word": "balances",
+          "startSec": 47.783,
+          "endSec": 48.464,
+          "localStartFrame": 203,
+          "localEndFrame": 224
+        },
+        {
+          "word": "hormones,",
+          "startSec": 48.464,
+          "endSec": 49.232,
+          "localStartFrame": 224,
+          "localEndFrame": 247
+        },
+        {
+          "word": "and",
+          "startSec": 49.232,
+          "endSec": 49.487,
+          "localStartFrame": 247,
+          "localEndFrame": 255
+        },
+        {
+          "word": "locks",
+          "startSec": 49.487,
+          "endSec": 49.914,
+          "localStartFrame": 255,
+          "localEndFrame": 267
+        },
+        {
+          "word": "in",
+          "startSec": 49.914,
+          "endSec": 50.084,
+          "localStartFrame": 267,
+          "localEndFrame": 273
+        },
+        {
+          "word": "daily",
+          "startSec": 50.084,
+          "endSec": 50.51,
+          "localStartFrame": 273,
+          "localEndFrame": 285
+        },
+        {
+          "word": "consistency.",
+          "startSec": 50.51,
+          "endSec": 51.533,
+          "localStartFrame": 285,
+          "localEndFrame": 316
+        }
+      ]
+    },
+    {
+      "id": "Scene06",
+      "audioFile": "audio/vo_06.wav",
+      "startFrame": 1560,
+      "durationFrames": 240,
+      "voOffsetFrames": 4,
+      "voDurationSec": 7.4,
+      "vo": "Fuel, flow, and repair — one connected system. Your turn to rebuild. Save this blueprint and start today.",
+      "cues": {
+        "stack": 0,
+        "rebuild": 129
+      },
+      "words": [
+        {
+          "word": "Fuel,",
+          "startSec": 52.133,
+          "endSec": 52.549,
+          "localStartFrame": 4,
+          "localEndFrame": 16
+        },
+        {
+          "word": "flow,",
+          "startSec": 52.549,
+          "endSec": 52.965,
+          "localStartFrame": 16,
+          "localEndFrame": 29
+        },
+        {
+          "word": "and",
+          "startSec": 52.965,
+          "endSec": 53.214,
+          "localStartFrame": 29,
+          "localEndFrame": 36
+        },
+        {
+          "word": "repair",
+          "startSec": 53.214,
+          "endSec": 53.713,
+          "localStartFrame": 36,
+          "localEndFrame": 51
+        },
+        {
+          "word": "—",
+          "startSec": 53.713,
+          "endSec": 53.879,
+          "localStartFrame": 51,
+          "localEndFrame": 56
+        },
+        {
+          "word": "one",
+          "startSec": 53.879,
+          "endSec": 54.129,
+          "localStartFrame": 56,
+          "localEndFrame": 64
+        },
+        {
+          "word": "connected",
+          "startSec": 54.129,
+          "endSec": 54.877,
+          "localStartFrame": 64,
+          "localEndFrame": 86
+        },
+        {
+          "word": "system.",
+          "startSec": 54.877,
+          "endSec": 55.459,
+          "localStartFrame": 86,
+          "localEndFrame": 104
+        },
+        {
+          "word": "Your",
+          "startSec": 55.459,
+          "endSec": 55.792,
+          "localStartFrame": 104,
+          "localEndFrame": 114
+        },
+        {
+          "word": "turn",
+          "startSec": 55.792,
+          "endSec": 56.124,
+          "localStartFrame": 114,
+          "localEndFrame": 124
+        },
+        {
+          "word": "to",
+          "startSec": 56.124,
+          "endSec": 56.291,
+          "localStartFrame": 124,
+          "localEndFrame": 129
+        },
+        {
+          "word": "rebuild.",
+          "startSec": 56.291,
+          "endSec": 56.956,
+          "localStartFrame": 129,
+          "localEndFrame": 149
+        },
+        {
+          "word": "Save",
+          "startSec": 56.956,
+          "endSec": 57.288,
+          "localStartFrame": 149,
+          "localEndFrame": 159
+        },
+        {
+          "word": "this",
+          "startSec": 57.288,
+          "endSec": 57.621,
+          "localStartFrame": 159,
+          "localEndFrame": 169
+        },
+        {
+          "word": "blueprint",
+          "startSec": 57.621,
+          "endSec": 58.369,
+          "localStartFrame": 169,
+          "localEndFrame": 191
+        },
+        {
+          "word": "and",
+          "startSec": 58.369,
+          "endSec": 58.619,
+          "localStartFrame": 191,
+          "localEndFrame": 199
+        },
+        {
+          "word": "start",
+          "startSec": 58.619,
+          "endSec": 59.034,
+          "localStartFrame": 199,
+          "localEndFrame": 211
+        },
+        {
+          "word": "today.",
+          "startSec": 59.034,
+          "endSec": 59.533,
+          "localStartFrame": 211,
+          "localEndFrame": 226
+        }
+      ]
+    }
+  ]
+}
