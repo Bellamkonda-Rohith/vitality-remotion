@@ -31,6 +31,16 @@ export const PM_COLORS = {
   destructive: "#E40014",
 } as const;
 
+export const RISO_COLORS = {
+  cream: "#F5F2EB",
+  paperWhite: "#FAF8F3",
+  ink: "#111111",
+  coral: "#FF3B30",
+  lime: "#D9FF00",
+  teal: "#0D9488",
+  muted: "#57534E",
+} as const;
+
 export const SHADOWS = {
   card: "0 20px 50px rgba(15, 23, 42, 0.07), 0 4px 12px rgba(15, 23, 42, 0.03)",
   blueGlow: "0 0 60px rgba(46, 91, 255, 0.45)",
