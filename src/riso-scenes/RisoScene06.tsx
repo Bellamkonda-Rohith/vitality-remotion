@@ -4,6 +4,7 @@ import { RISO_COLORS } from "../styles/tokens";
 import { FONT_ANTON, FONT_BRICOLAGE, FONT_SPACE_MONO } from "../styles/fonts";
 import { RisoPaperCanvas } from "../components/RisoPaperCanvas";
 import { RisoHeadline } from "../components/RisoHeadline";
+import { MaskingTape } from "../components/RisoFX";
 import beatTimings from "../data/beatTimings.json";
 
 export const RisoScene06: React.FC = () => {
@@ -32,15 +33,16 @@ export const RisoScene06: React.FC = () => {
         }}
       >
         {!cutToOutro && (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 30, width: "100%", maxWidth: 1220 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 34, width: "100%", maxWidth: 1220 }}>
             <div style={{ fontFamily: FONT_SPACE_MONO, fontWeight: 700, fontSize: 22, color: RISO_COLORS.ink }}>
               DAILY STACK // 01 + 02 + 03
             </div>
 
-            <div style={{ display: "flex", gap: 28, width: "100%" }}>
+            <div style={{ display: "flex", gap: 30, width: "100%" }}>
               {pillars.map((p, idx) => {
+                const start = cues.stack + idx * 5;
                 const pSpring = spring({
-                  frame: Math.max(0, frame - (cues.stack + idx * 5)),
+                  frame: Math.max(0, frame - start),
                   fps,
                   config: { damping: 14, stiffness: 230 },
                 });
@@ -48,17 +50,21 @@ export const RisoScene06: React.FC = () => {
                   <div
                     key={p.num}
                     style={{
+                      position: "relative",
                       flex: 1,
                       backgroundColor: p.bg,
                       color: p.fg,
                       border: `3px solid ${RISO_COLORS.ink}`,
                       boxShadow: `8px 8px 0px ${RISO_COLORS.ink}`,
-                      padding: "36px 26px",
+                      padding: "38px 26px",
                       textAlign: "center",
                       transform: `rotate(${p.rot}deg) scale(${0.82 + 0.18 * pSpring})`,
                       opacity: stackPop,
                     }}
                   >
+                    <div style={{ position: "absolute", top: -14, left: 26 }}>
+                      <MaskingTape startFrame={start + 3} angle={-16} width={74} />
+                    </div>
                     <div style={{ fontFamily: FONT_SPACE_MONO, fontWeight: 700, fontSize: 18 }}>PILLAR {p.num}</div>
                     <div style={{ fontFamily: FONT_ANTON, fontSize: 64, margin: "6px 0" }}>{p.title}</div>
                     <div style={{ fontFamily: FONT_BRICOLAGE, fontWeight: 700, fontSize: 22 }}>{p.desc}</div>
@@ -85,6 +91,7 @@ export const RisoScene06: React.FC = () => {
 
             <div
               style={{
+                position: "relative",
                 backgroundColor: RISO_COLORS.coral,
                 color: "#FFFFFF",
                 border: `3px solid ${RISO_COLORS.ink}`,
@@ -96,6 +103,9 @@ export const RisoScene06: React.FC = () => {
                 transform: "rotate(-1deg)",
               }}
             >
+              <div style={{ position: "absolute", top: -14, right: 24 }}>
+                <MaskingTape startFrame={cutFrame + 6} angle={14} width={72} />
+              </div>
               SAVE THIS BLUEPRINT ↗
             </div>
           </div>

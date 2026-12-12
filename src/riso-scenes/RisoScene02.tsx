@@ -1,9 +1,9 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { RISO_COLORS } from "../styles/tokens";
 import { FONT_ANTON, FONT_BRICOLAGE, FONT_SPACE_MONO } from "../styles/fonts";
 import { RisoPaperCanvas, FigmaPointerTag } from "../components/RisoPaperCanvas";
-import { RisoRibbonWipe } from "../components/RisoFX";
+import { MaskingTape, RisoRibbonWipe, getVoiceEnergy } from "../components/RisoFX";
 import beatTimings from "../data/beatTimings.json";
 
 export const RisoScene02: React.FC = () => {
@@ -11,8 +11,13 @@ export const RisoScene02: React.FC = () => {
   const { fps } = useVideoConfig();
   const s2 = beatTimings.scenes[1];
   const cues = s2.cues;
+  const energy = getVoiceEnergy(s2.startFrame + frame);
 
   const camScale = interpolate(frame, [0, s2.durationFrames], [1.0, 1.04]);
+  const exitTilt = interpolate(frame, [s2.durationFrames - 10, s2.durationFrames], [0, 16], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
   const circleDraw = interpolate(frame, [6, 26], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   const sugarPop = spring({ frame: Math.max(0, frame - cues.sugar), fps, config: { damping: 14, stiffness: 240 } });
@@ -25,8 +30,8 @@ export const RisoScene02: React.FC = () => {
         style={{
           justifyContent: "space-between",
           alignItems: "center",
-          padding: "56px 120px 130px",
-          transform: `scale(${camScale})`,
+          padding: "52px 120px 125px",
+          transform: `perspective(1400px) rotateY(${exitTilt}deg) scale(${camScale})`,
         }}
       >
         <div style={{ width: "100%", display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
@@ -34,7 +39,6 @@ export const RisoScene02: React.FC = () => {
             WHAT&apos;S{" "}
             <span style={{ position: "relative", color: RISO_COLORS.coral }}>
               BREAKING?
-              {/* Hand-drawn Vox-style ink circle */}
               <svg
                 width="440"
                 height="130"
@@ -61,28 +65,23 @@ export const RisoScene02: React.FC = () => {
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 36, width: "100%", justifyContent: "center", alignItems: "center" }}>
+        {/* Center: Sugar Crash Risograph Collage + Pointer Tags */}
+        <div style={{ display: "flex", gap: 28, width: "100%", justifyContent: "center", alignItems: "center" }}>
           <FigmaPointerTag label="SUGAR SPIKES" sub="+ LOW WATER" color="coral" side="left" pop={sugarPop} />
 
           <div
             style={{
-              backgroundColor: RISO_COLORS.paperWhite,
-              border: `3px solid ${RISO_COLORS.ink}`,
-              boxShadow: `10px 10px 0px ${RISO_COLORS.ink}`,
-              padding: "36px 48px",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 16,
-              transform: "rotate(-1deg)",
+              position: "relative",
+              width: 390,
+              height: 390,
+              mixBlendMode: "multiply",
+              transform: `scale(${0.95 + energy * 0.06})`,
             }}
           >
-            <div style={{ fontFamily: FONT_SPACE_MONO, fontWeight: 700, fontSize: 18, color: RISO_COLORS.coral }}>
-              [SYSTEM ANOMALY]
-            </div>
-            <div style={{ fontFamily: FONT_BRICOLAGE, fontWeight: 800, fontSize: 40, color: RISO_COLORS.ink }}>
-              SKIN · HAIR · ENERGY
-            </div>
+            <Img
+              src={staticFile("riso-art/sugar_crash.jpg")}
+              style={{ width: "100%", height: "100%", objectFit: "contain" }}
+            />
           </div>
 
           <FigmaPointerTag label="SITTING ALL DAY" sub="ZERO FLOW" color="lime" side="right" pop={sitPop} />
@@ -90,6 +89,7 @@ export const RisoScene02: React.FC = () => {
 
         <div
           style={{
+            position: "relative",
             backgroundColor: RISO_COLORS.ink,
             color: RISO_COLORS.lime,
             border: `3px solid ${RISO_COLORS.ink}`,
@@ -102,6 +102,9 @@ export const RisoScene02: React.FC = () => {
             transform: `scale(${0.9 + 0.1 * crashPop}) rotate(0.8deg)`,
           }}
         >
+          <div style={{ position: "absolute", top: -14, right: 32 }}>
+            <MaskingTape startFrame={cues.skinBreak} angle={12} width={76} />
+          </div>
           ✕ BREAKOUTS · HAIR THINNING · ENERGY CRASH
         </div>
       </AbsoluteFill>

@@ -1,10 +1,10 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { RISO_COLORS } from "../styles/tokens";
 import { FONT_ANTON, FONT_BRICOLAGE, FONT_SPACE_MONO } from "../styles/fonts";
 import { RisoPaperCanvas } from "../components/RisoPaperCanvas";
 import { RisoHeadline } from "../components/RisoHeadline";
-import { RisoRibbonWipe } from "../components/RisoFX";
+import { MaskingTape, RisoRibbonWipe, getVoiceEnergy } from "../components/RisoFX";
 import beatTimings from "../data/beatTimings.json";
 
 export const RisoScene01: React.FC = () => {
@@ -12,13 +12,19 @@ export const RisoScene01: React.FC = () => {
   const { fps } = useVideoConfig();
   const s1 = beatTimings.scenes[0];
   const cues = s1.cues;
+  const energy = getVoiceEnergy(s1.startFrame + frame);
 
   const isPromise = frame >= cues.skin;
+  const jarPop = spring({ frame: Math.max(0, frame - 2), fps, config: { damping: 14, stiffness: 220 } });
   const stripRip = spring({ frame: Math.max(0, frame - cues.system), fps, config: { damping: 15, stiffness: 240 } });
   const promisePop = spring({ frame: Math.max(0, frame - cues.skin), fps, config: { damping: 14, stiffness: 220 } });
   const insidePop = spring({ frame: Math.max(0, frame - cues.inside), fps, config: { damping: 14, stiffness: 220 } });
 
   const camScale = interpolate(frame, [0, s1.durationFrames], [1.0, 1.04]);
+  const exitTilt = interpolate(frame, [s1.durationFrames - 10, s1.durationFrames], [0, -18], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   return (
     <RisoPaperCanvas>
@@ -26,41 +32,59 @@ export const RisoScene01: React.FC = () => {
         style={{
           justifyContent: "center",
           alignItems: "center",
-          padding: "56px 120px 130px",
-          transform: `scale(${camScale})`,
+          padding: "44px 120px 120px",
+          transform: `perspective(1400px) rotateY(${exitTilt}deg) scale(${camScale})`,
         }}
       >
         {!isPromise && (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 22 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 48, width: "100%", maxWidth: 1380 }}>
+            {/* Cracked Luxury Cream Jar Risograph Illustration */}
             <div
               style={{
-                fontFamily: FONT_SPACE_MONO,
-                fontWeight: 700,
-                fontSize: 22,
-                letterSpacing: "0.14em",
-                color: RISO_COLORS.muted,
+                width: 440,
+                height: 440,
+                flexShrink: 0,
+                mixBlendMode: "multiply",
+                transform: `scale(${0.86 + 0.14 * jarPop + energy * 0.05}) rotate(${energy * 2 - 1}deg)`,
               }}
             >
-              FIG 01 // TACTILE TRUTH
+              <Img
+                src={staticFile("riso-art/cream_jar.jpg")}
+                style={{ width: "100%", height: "100%", objectFit: "contain" }}
+              />
             </div>
 
-            <RisoHeadline text="EXPENSIVE CREAMS" startFrame={cues.creams} fontSize={164} />
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 20 }}>
+              <div
+                style={{
+                  fontFamily: FONT_SPACE_MONO,
+                  fontWeight: 700,
+                  fontSize: 20,
+                  letterSpacing: "0.14em",
+                  color: RISO_COLORS.muted,
+                }}
+              >
+                FIG 01 // TACTILE TRUTH
+              </div>
 
-            <div
-              style={{
-                backgroundColor: RISO_COLORS.coral,
-                color: "#FFFFFF",
-                padding: "14px 44px",
-                border: `3px solid ${RISO_COLORS.ink}`,
-                boxShadow: `6px 6px 0px ${RISO_COLORS.ink}`,
-                fontFamily: FONT_BRICOLAGE,
-                fontWeight: 800,
-                fontSize: 42,
-                transform: `rotate(-1.5deg) scale(${stripRip})`,
-                opacity: stripRip,
-              }}
-            >
-              WON&apos;T FIX A TIRED SYSTEM.
+              <RisoHeadline text="EXPENSIVE CREAMS" startFrame={cues.creams} fontSize={134} />
+
+              <div
+                style={{
+                  backgroundColor: RISO_COLORS.coral,
+                  color: "#FFFFFF",
+                  padding: "14px 40px",
+                  border: `3px solid ${RISO_COLORS.ink}`,
+                  boxShadow: `6px 6px 0px ${RISO_COLORS.ink}`,
+                  fontFamily: FONT_BRICOLAGE,
+                  fontWeight: 800,
+                  fontSize: 38,
+                  transform: `rotate(-1.5deg) scale(${stripRip})`,
+                  opacity: stripRip,
+                }}
+              >
+                WON&apos;T FIX A TIRED SYSTEM.
+              </div>
             </div>
           </div>
         )}
@@ -71,7 +95,7 @@ export const RisoScene01: React.FC = () => {
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: 34,
+              gap: 36,
               transform: `scale(${0.92 + 0.08 * promisePop})`,
               opacity: promisePop,
             }}
@@ -98,14 +122,15 @@ export const RisoScene01: React.FC = () => {
               </span>
             </div>
 
-            <div style={{ display: "flex", gap: 24 }}>
+            <div style={{ display: "flex", gap: 28 }}>
               {[
                 { label: "CLEAN SKIN", color: RISO_COLORS.paperWhite, rot: -2 },
                 { label: "STRONG HAIR", color: RISO_COLORS.lime, rot: 1.5 },
                 { label: "FIT BODY", color: RISO_COLORS.coral, rot: -1 },
               ].map((s, idx) => {
+                const start = cues.skin + idx * 7;
                 const p = spring({
-                  frame: Math.max(0, frame - (cues.skin + idx * 7)),
+                  frame: Math.max(0, frame - start),
                   fps,
                   config: { damping: 14, stiffness: 240 },
                 });
@@ -114,11 +139,12 @@ export const RisoScene01: React.FC = () => {
                   <div
                     key={s.label}
                     style={{
+                      position: "relative",
                       backgroundColor: isHighlight ? RISO_COLORS.coral : s.color,
                       color: isHighlight ? "#FFFFFF" : RISO_COLORS.ink,
                       border: `3px solid ${RISO_COLORS.ink}`,
                       boxShadow: `6px 6px 0px ${RISO_COLORS.ink}`,
-                      padding: "18px 34px",
+                      padding: "20px 36px",
                       fontFamily: FONT_BRICOLAGE,
                       fontWeight: 800,
                       fontSize: 32,
@@ -126,6 +152,9 @@ export const RisoScene01: React.FC = () => {
                       opacity: p,
                     }}
                   >
+                    <div style={{ position: "absolute", top: -14, left: 20 }}>
+                      <MaskingTape startFrame={start + 3} angle={-14} width={66} />
+                    </div>
                     {s.label}
                   </div>
                 );

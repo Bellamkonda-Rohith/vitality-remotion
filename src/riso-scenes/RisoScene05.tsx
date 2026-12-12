@@ -4,7 +4,7 @@ import { RISO_COLORS } from "../styles/tokens";
 import { FONT_ANTON, FONT_BRICOLAGE, FONT_SPACE_MONO } from "../styles/fonts";
 import { RisoPaperCanvas } from "../components/RisoPaperCanvas";
 import { RisoHeadline } from "../components/RisoHeadline";
-import { RisoRibbonWipe } from "../components/RisoFX";
+import { RisoRibbonWipe, getVoiceEnergy } from "../components/RisoFX";
 import beatTimings from "../data/beatTimings.json";
 
 export const RisoScene05: React.FC = () => {
@@ -12,6 +12,7 @@ export const RisoScene05: React.FC = () => {
   const { fps } = useVideoConfig();
   const s5 = beatTimings.scenes[4];
   const cues = s5.cues;
+  const energy = getVoiceEnergy(s5.startFrame + frame);
 
   const camScale = interpolate(frame, [0, s5.durationFrames], [1.0, 1.04]);
   const pct = Math.round(
@@ -80,15 +81,17 @@ export const RisoScene05: React.FC = () => {
             <div style={{ width: `${pct}%`, height: "100%", backgroundColor: RISO_COLORS.lime }} />
           </div>
 
+          {/* Voice-Reactive 30-Bar Equalizer */}
           <div style={{ display: "flex", alignItems: "center", gap: 8, height: 54, opacity: deepPop }}>
             {Array.from({ length: 30 }).map((_, i) => {
-              const h = 12 + Math.abs(Math.sin(frame * 0.17 + i * 0.5)) * 40;
+              const barWave = 0.5 + 0.5 * Math.abs(Math.sin(frame * 0.22 + i * 0.45));
+              const h = 10 + barWave * (16 + energy * 34);
               return (
                 <div
                   key={i}
                   style={{
                     flex: 1,
-                    height: h,
+                    height: Math.min(54, h),
                     backgroundColor: i % 3 === 0 ? RISO_COLORS.coral : RISO_COLORS.lime,
                     border: `1.5px solid ${RISO_COLORS.cream}`,
                   }}

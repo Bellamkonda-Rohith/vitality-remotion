@@ -3,7 +3,7 @@ import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, us
 import { RISO_COLORS } from "../styles/tokens";
 import { FONT_ANTON, FONT_BRICOLAGE, FONT_SPACE_MONO } from "../styles/fonts";
 import { RisoPaperCanvas } from "../components/RisoPaperCanvas";
-import { RisoRibbonWipe } from "../components/RisoFX";
+import { RisoRibbonWipe, getVoiceEnergy } from "../components/RisoFX";
 import beatTimings from "../data/beatTimings.json";
 
 export const RisoScene04: React.FC = () => {
@@ -11,13 +11,15 @@ export const RisoScene04: React.FC = () => {
   const { fps } = useVideoConfig();
   const s4 = beatTimings.scenes[3];
   const cues = s4.cues;
+  const energy = getVoiceEnergy(s4.startFrame + frame);
 
   const camScale = interpolate(frame, [0, s4.durationFrames], [1.0, 1.04]);
   const wPop = spring({ frame: Math.max(0, frame - cues.weights), fps, config: { damping: 14, stiffness: 230 } });
   const kPop = spring({ frame: Math.max(0, frame - cues.walk), fps, config: { damping: 14, stiffness: 230 } });
   const rPop = spring({ frame: Math.max(0, frame - cues.rinse), fps, config: { damping: 14, stiffness: 230 } });
 
-  const beat = 1 + Math.abs(Math.sin(frame * 0.16)) * 0.05;
+  // True voice-driven heartbeat pulse
+  const beat = 1 + energy * 0.085;
 
   const cards = [
     { tag: "FLOW_01", title: "3x / wk Resistance", sub: "Lean muscle & hormone drive", color: RISO_COLORS.coral, pop: wPop, frameAt: cues.weights },

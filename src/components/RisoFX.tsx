@@ -1,6 +1,13 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { RISO_COLORS } from "../styles/tokens";
+import audioEnvelope from "../data/audioEnvelope.json";
+
+export function getVoiceEnergy(globalFrame: number): number {
+  const arr = audioEnvelope.envelope as number[];
+  const idx = Math.max(0, Math.min(arr.length - 1, Math.round(globalFrame)));
+  return arr[idx] ?? 0;
+}
 
 interface RisoRibbonWipeProps {
   durationFrames: number;
@@ -88,5 +95,41 @@ export const RisoCursor: React.FC<RisoCursorProps> = ({ waypoints }) => {
         />
       </svg>
     </div>
+  );
+};
+
+interface MaskingTapeProps {
+  startFrame?: number;
+  angle?: number;
+  width?: number;
+}
+
+export const MaskingTape: React.FC<MaskingTapeProps> = ({
+  startFrame = 0,
+  angle = -18,
+  width = 82,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const slap = spring({
+    frame: Math.max(0, frame - startFrame),
+    fps,
+    config: { damping: 12, stiffness: 280 },
+  });
+
+  return (
+    <div
+      style={{
+        width,
+        height: 24,
+        backgroundColor: "rgba(229, 222, 201, 0.88)",
+        borderLeft: "2px dashed rgba(17,17,17,0.22)",
+        borderRight: "2px dashed rgba(17,17,17,0.22)",
+        boxShadow: "0 2px 6px rgba(17,17,17,0.18)",
+        transform: `rotate(${angle}deg) scale(${1.35 - 0.35 * slap})`,
+        opacity: slap,
+        pointerEvents: "none",
+      }}
+    />
   );
 };
