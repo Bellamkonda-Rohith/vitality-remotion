@@ -1,5 +1,5 @@
-import React, { useMemo } from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import React from "react";
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { RISO_COLORS } from "../styles/tokens";
 import { FONT_ANTON, FONT_BRICOLAGE, FONT_SPACE_MONO } from "../styles/fonts";
 import { RisoPaperCanvas } from "../components/RisoPaperCanvas";
@@ -16,16 +16,8 @@ export const RisoScene04: React.FC = () => {
   const kPop = spring({ frame: Math.max(0, frame - cues.walk), fps, config: { damping: 14, stiffness: 230 } });
   const rPop = spring({ frame: Math.max(0, frame - cues.rinse), fps, config: { damping: 14, stiffness: 230 } });
 
-  const particles = useMemo(
-    () =>
-      Array.from({ length: 30 }, (_, i) => ({
-        ring: i % 3,
-        offset: (i / 30) * Math.PI * 2,
-        speed: 0.04 + (i % 3) * 0.015,
-        isCoral: i % 2 === 0,
-      })),
-    []
-  );
+  // Heartbeat pulse synced to active habits
+  const beat = 1 + Math.abs(Math.sin(frame * 0.16)) * 0.045;
 
   const cards = [
     { tag: "FLOW_01", title: "3x / wk Resistance", sub: "Lean muscle & hormone drive", color: RISO_COLORS.coral, pop: wPop, frameAt: cues.weights },
@@ -53,43 +45,23 @@ export const RisoScene04: React.FC = () => {
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 60, width: "100%" }}>
-          {/* Left Risograph Orbital Rings */}
-          <div style={{ position: "relative", width: 460, height: 380, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <svg width="440" height="360" viewBox="-220 -180 440 360" style={{ overflow: "visible" }}>
-              {[76, 126, 178].map((r, idx) => (
-                <ellipse
-                  key={r}
-                  cx="0"
-                  cy="0"
-                  rx={r}
-                  ry={r * 0.54}
-                  fill="none"
-                  stroke={idx === 1 ? RISO_COLORS.coral : RISO_COLORS.ink}
-                  strokeWidth={idx === 1 ? 4 : 2.5}
-                  strokeDasharray={idx === 2 ? "10 8" : undefined}
-                  transform={`rotate(${-14 + idx * 10})`}
-                />
-              ))}
-              {particles.map((p, i) => {
-                const r = p.ring === 0 ? 76 : p.ring === 1 ? 126 : 178;
-                const theta = p.offset + frame * p.speed;
-                const x = Math.cos(theta) * r;
-                const y = Math.sin(theta) * r * 0.54;
-                return (
-                  <circle
-                    key={i}
-                    cx={x}
-                    cy={y}
-                    r={p.isCoral ? 6 : 5}
-                    fill={p.isCoral ? RISO_COLORS.coral : RISO_COLORS.lime}
-                    stroke={RISO_COLORS.ink}
-                    strokeWidth="2"
-                  />
-                );
-              })}
-              <circle cx="0" cy="0" r="24" fill={RISO_COLORS.lime} stroke={RISO_COLORS.ink} strokeWidth="3.5" />
-            </svg>
+        <div style={{ display: "flex", alignItems: "center", gap: 56, width: "100%" }}>
+          {/* Left: Pulsing AI-Illustrated Risograph Anatomical Heart */}
+          <div
+            style={{
+              width: 500,
+              height: 500,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              transform: `scale(${beat})`,
+              mixBlendMode: "multiply",
+            }}
+          >
+            <Img
+              src={staticFile("riso-art/flow_heart.jpg")}
+              style={{ width: "100%", height: "100%", objectFit: "contain" }}
+            />
           </div>
 
           {/* Right Torn-Paper Protocol Cards */}
