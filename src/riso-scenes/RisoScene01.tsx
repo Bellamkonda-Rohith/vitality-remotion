@@ -3,6 +3,8 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 import { RISO_COLORS } from "../styles/tokens";
 import { FONT_ANTON, FONT_BRICOLAGE, FONT_SPACE_MONO } from "../styles/fonts";
 import { RisoPaperCanvas } from "../components/RisoPaperCanvas";
+import { RisoHeadline } from "../components/RisoHeadline";
+import { RisoRibbonWipe } from "../components/RisoFX";
 import beatTimings from "../data/beatTimings.json";
 
 export const RisoScene01: React.FC = () => {
@@ -12,7 +14,6 @@ export const RisoScene01: React.FC = () => {
   const cues = s1.cues;
 
   const isPromise = frame >= cues.skin;
-  const creamsSlam = spring({ frame: Math.max(0, frame - cues.creams), fps, config: { damping: 12, stiffness: 280 } });
   const stripRip = spring({ frame: Math.max(0, frame - cues.system), fps, config: { damping: 15, stiffness: 240 } });
   const promisePop = spring({ frame: Math.max(0, frame - cues.skin), fps, config: { damping: 14, stiffness: 220 } });
   const insidePop = spring({ frame: Math.max(0, frame - cues.inside), fps, config: { damping: 14, stiffness: 220 } });
@@ -30,7 +31,7 @@ export const RisoScene01: React.FC = () => {
         }}
       >
         {!isPromise && (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 18 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 22 }}>
             <div
               style={{
                 fontFamily: FONT_SPACE_MONO,
@@ -43,20 +44,8 @@ export const RisoScene01: React.FC = () => {
               FIG 01 // TACTILE TRUTH
             </div>
 
-            <div
-              style={{
-                fontFamily: FONT_ANTON,
-                fontSize: 168,
-                lineHeight: 0.9,
-                letterSpacing: "0.01em",
-                color: RISO_COLORS.ink,
-                transform: `scale(${frame >= cues.creams ? 0.88 + 0.12 * creamsSlam : 1})`,
-              }}
-            >
-              EXPENSIVE CREAMS
-            </div>
+            <RisoHeadline text="EXPENSIVE CREAMS" startFrame={cues.creams} fontSize={164} />
 
-            {/* Torn-Paper Electric Coral Strip */}
             <div
               style={{
                 backgroundColor: RISO_COLORS.coral,
@@ -113,7 +102,7 @@ export const RisoScene01: React.FC = () => {
               {[
                 { label: "CLEAN SKIN", color: RISO_COLORS.paperWhite, rot: -2 },
                 { label: "STRONG HAIR", color: RISO_COLORS.lime, rot: 1.5 },
-                { label: "FIT BODY", color: RISO_COLORS.coral, rot: -1, darkText: false },
+                { label: "FIT BODY", color: RISO_COLORS.coral, rot: -1 },
               ].map((s, idx) => {
                 const p = spring({
                   frame: Math.max(0, frame - (cues.skin + idx * 7)),
@@ -145,6 +134,7 @@ export const RisoScene01: React.FC = () => {
           </div>
         )}
       </AbsoluteFill>
+      <RisoRibbonWipe durationFrames={s1.durationFrames} color={RISO_COLORS.coral} />
     </RisoPaperCanvas>
   );
 };

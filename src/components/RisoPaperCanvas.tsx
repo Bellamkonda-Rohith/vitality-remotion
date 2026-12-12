@@ -13,8 +13,12 @@ export const RisoPaperCanvas: React.FC<RisoPaperCanvasProps> = ({ inverted = fal
   const grainId = useId();
   const bg = inverted ? RISO_COLORS.ink : RISO_COLORS.cream;
   const fg = inverted ? RISO_COLORS.cream : RISO_COLORS.ink;
-  const gx = ((frame * 13) % 80) - 40;
-  const gy = ((frame * 23) % 80) - 40;
+
+  // Motion on Twos (12fps tactile boil for paper grain & registration crosshairs)
+  const twosTick = Math.floor(frame / 2.5);
+  const gx = ((twosTick * 23) % 80) - 40;
+  const gy = ((twosTick * 37) % 80) - 40;
+  const regRot = (twosTick % 2 === 0 ? 1 : -1) * 1.5;
 
   return (
     <AbsoluteFill style={{ backgroundColor: bg, overflow: "hidden" }}>
@@ -23,12 +27,12 @@ export const RisoPaperCanvas: React.FC<RisoPaperCanvasProps> = ({ inverted = fal
         style={{
           backgroundImage: `radial-gradient(${fg} 1px, transparent 1px)`,
           backgroundSize: "18px 18px",
-          opacity: inverted ? 0.06 : 0.045,
+          opacity: inverted ? 0.065 : 0.05,
           pointerEvents: "none",
         }}
       />
 
-      {/* Left & Right Print Registration Crosshairs */}
+      {/* Left & Right Print Registration Crosshairs (12fps micro-jitter) */}
       <div
         style={{
           position: "absolute",
@@ -37,8 +41,9 @@ export const RisoPaperCanvas: React.FC<RisoPaperCanvasProps> = ({ inverted = fal
           width: 28,
           height: 28,
           pointerEvents: "none",
-          opacity: 0.65,
+          opacity: 0.7,
           zIndex: 30,
+          transform: `rotate(${regRot}deg)`,
         }}
       >
         <svg width="28" height="28" viewBox="0 0 28 28">
@@ -55,8 +60,9 @@ export const RisoPaperCanvas: React.FC<RisoPaperCanvasProps> = ({ inverted = fal
           width: 28,
           height: 28,
           pointerEvents: "none",
-          opacity: 0.65,
+          opacity: 0.7,
           zIndex: 30,
+          transform: `rotate(${-regRot}deg)`,
         }}
       >
         <svg width="28" height="28" viewBox="0 0 28 28">
@@ -88,19 +94,19 @@ export const RisoPaperCanvas: React.FC<RisoPaperCanvasProps> = ({ inverted = fal
 
       {children}
 
-      {/* Archival Paper Grain Overlay */}
+      {/* 12fps Boiling Archival Paper Grain Overlay */}
       <AbsoluteFill
         style={{
-          opacity: inverted ? 0.05 : 0.045,
+          opacity: inverted ? 0.055 : 0.05,
           mixBlendMode: inverted ? "screen" : "multiply",
-          transform: `translate(${gx}px, ${gy}px) scale(1.15)`,
+          transform: `translate(${gx}px, ${gy}px) scale(1.18)`,
           pointerEvents: "none",
           zIndex: 40,
         }}
       >
         <svg width="100%" height="100%">
           <filter id={grainId}>
-            <feTurbulence type="fractalNoise" baseFrequency="0.88" numOctaves="3" stitchTiles="stitch" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
           </filter>
           <rect width="100%" height="100%" filter={`url(#${grainId})`} />
         </svg>
@@ -114,7 +120,7 @@ interface FigmaPointerTagProps {
   sub?: string;
   color: "lime" | "coral";
   side: "left" | "right";
-  pop: number; // 0..1 spring
+  pop: number;
 }
 
 export const FigmaPointerTag: React.FC<FigmaPointerTagProps> = ({
@@ -139,7 +145,6 @@ export const FigmaPointerTag: React.FC<FigmaPointerTagProps> = ({
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-        {/* Pointed Ribbon Badge */}
         <div
           style={{
             backgroundColor: bg,
@@ -176,7 +181,6 @@ export const FigmaPointerTag: React.FC<FigmaPointerTagProps> = ({
         )}
       </div>
 
-      {/* Ink Connector Line + Dot */}
       <div style={{ display: "flex", alignItems: "center", flexDirection: side === "left" ? "row" : "row-reverse" }}>
         <div style={{ width: 64, height: 2.5, backgroundColor: RISO_COLORS.ink }} />
         <div

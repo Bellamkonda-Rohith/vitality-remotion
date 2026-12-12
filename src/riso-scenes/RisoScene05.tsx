@@ -3,6 +3,8 @@ import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, us
 import { RISO_COLORS } from "../styles/tokens";
 import { FONT_ANTON, FONT_BRICOLAGE, FONT_SPACE_MONO } from "../styles/fonts";
 import { RisoPaperCanvas } from "../components/RisoPaperCanvas";
+import { RisoHeadline } from "../components/RisoHeadline";
+import { RisoRibbonWipe } from "../components/RisoFX";
 import beatTimings from "../data/beatTimings.json";
 
 export const RisoScene05: React.FC = () => {
@@ -25,20 +27,13 @@ export const RisoScene05: React.FC = () => {
 
   return (
     <RisoPaperCanvas inverted>
-      {/* Background AI-Illustrated Risograph Sleep Moon & Repair Waves */}
-      <AbsoluteFill
-        style={{
-          transform: `scale(${camScale})`,
-          opacity: 0.92,
-        }}
-      >
+      <AbsoluteFill style={{ transform: `scale(${camScale})`, opacity: 0.92 }}>
         <Img
           src={staticFile("riso-art/sleep_moon.jpg")}
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
         />
       </AbsoluteFill>
 
-      {/* Foreground HUD & Equalizer in Open Upper Half */}
       <AbsoluteFill
         style={{
           padding: "48px 120px 260px",
@@ -59,9 +54,7 @@ export const RisoScene05: React.FC = () => {
           </span>
         </div>
 
-        <div style={{ fontFamily: FONT_ANTON, fontSize: 112, lineHeight: 0.92, color: RISO_COLORS.cream, textAlign: "center" }}>
-          PROTECT YOUR <span style={{ color: RISO_COLORS.lime }}>SLEEP.</span>
-        </div>
+        <RisoHeadline text="PROTECT YOUR SLEEP." startFrame={2} fontSize={110} color={RISO_COLORS.cream} inverted />
 
         <div
           style={{
@@ -138,6 +131,7 @@ export const RisoScene05: React.FC = () => {
           </div>
         </div>
       </AbsoluteFill>
+      <RisoRibbonWipe durationFrames={s5.durationFrames} color={RISO_COLORS.lime} />
     </RisoPaperCanvas>
   );
 };

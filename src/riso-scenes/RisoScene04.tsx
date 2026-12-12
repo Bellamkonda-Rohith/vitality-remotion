@@ -3,6 +3,7 @@ import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, us
 import { RISO_COLORS } from "../styles/tokens";
 import { FONT_ANTON, FONT_BRICOLAGE, FONT_SPACE_MONO } from "../styles/fonts";
 import { RisoPaperCanvas } from "../components/RisoPaperCanvas";
+import { RisoRibbonWipe } from "../components/RisoFX";
 import beatTimings from "../data/beatTimings.json";
 
 export const RisoScene04: React.FC = () => {
@@ -16,8 +17,7 @@ export const RisoScene04: React.FC = () => {
   const kPop = spring({ frame: Math.max(0, frame - cues.walk), fps, config: { damping: 14, stiffness: 230 } });
   const rPop = spring({ frame: Math.max(0, frame - cues.rinse), fps, config: { damping: 14, stiffness: 230 } });
 
-  // Heartbeat pulse synced to active habits
-  const beat = 1 + Math.abs(Math.sin(frame * 0.16)) * 0.045;
+  const beat = 1 + Math.abs(Math.sin(frame * 0.16)) * 0.05;
 
   const cards = [
     { tag: "FLOW_01", title: "3x / wk Resistance", sub: "Lean muscle & hormone drive", color: RISO_COLORS.coral, pop: wPop, frameAt: cues.weights },
@@ -46,7 +46,6 @@ export const RisoScene04: React.FC = () => {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 56, width: "100%" }}>
-          {/* Left: Pulsing AI-Illustrated Risograph Anatomical Heart */}
           <div
             style={{
               width: 500,
@@ -64,7 +63,6 @@ export const RisoScene04: React.FC = () => {
             />
           </div>
 
-          {/* Right Torn-Paper Protocol Cards */}
           <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 20 }}>
             {cards.map((c) => {
               const active = frame >= c.frameAt;
@@ -106,6 +104,7 @@ export const RisoScene04: React.FC = () => {
           </div>
         </div>
       </AbsoluteFill>
+      <RisoRibbonWipe durationFrames={s4.durationFrames} color={RISO_COLORS.ink} />
     </RisoPaperCanvas>
   );
 };

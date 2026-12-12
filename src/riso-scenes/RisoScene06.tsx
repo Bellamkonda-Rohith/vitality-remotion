@@ -3,6 +3,7 @@ import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion"
 import { RISO_COLORS } from "../styles/tokens";
 import { FONT_ANTON, FONT_BRICOLAGE, FONT_SPACE_MONO } from "../styles/fonts";
 import { RisoPaperCanvas } from "../components/RisoPaperCanvas";
+import { RisoHeadline } from "../components/RisoHeadline";
 import beatTimings from "../data/beatTimings.json";
 
 export const RisoScene06: React.FC = () => {
@@ -80,19 +81,7 @@ export const RisoScene06: React.FC = () => {
               textAlign: "center",
             }}
           >
-            <div style={{ fontFamily: FONT_ANTON, fontSize: 136, lineHeight: 0.92, color: RISO_COLORS.ink }}>
-              YOUR TURN TO{" "}
-              <span
-                style={{
-                  backgroundColor: RISO_COLORS.lime,
-                  padding: "0 24px",
-                  border: `3px solid ${RISO_COLORS.ink}`,
-                  boxShadow: `8px 8px 0px ${RISO_COLORS.ink}`,
-                }}
-              >
-                REBUILD.
-              </span>
-            </div>
+            <RisoHeadline text="YOUR TURN TO REBUILD." startFrame={cutFrame} fontSize={132} />
 
             <div
               style={{

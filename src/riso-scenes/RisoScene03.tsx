@@ -1,8 +1,10 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { RISO_COLORS } from "../styles/tokens";
-import { FONT_ANTON, FONT_SPACE_MONO } from "../styles/fonts";
+import { FONT_SPACE_MONO } from "../styles/fonts";
 import { RisoPaperCanvas, FigmaPointerTag } from "../components/RisoPaperCanvas";
+import { RisoHeadline } from "../components/RisoHeadline";
+import { RisoCursor, RisoRibbonWipe } from "../components/RisoFX";
 import beatTimings from "../data/beatTimings.json";
 
 export const RisoScene03: React.FC = () => {
@@ -18,12 +20,20 @@ export const RisoScene03: React.FC = () => {
   const zPop = spring({ frame: Math.max(0, frame - cues.zinc), fps, config: { damping: 14, stiffness: 230 } });
   const wPop = spring({ frame: Math.max(0, frame - cues.water), fps, config: { damping: 14, stiffness: 230 } });
 
-  // 4 horizontal clip-path slices of bowl_hero.jpg so the real illustration explodes in 2.5D on cue
   const slices = [
-    { top: 0, bottom: 68, lift: -pPop * 26 }, // Protein (avocado, salmon, egg)
-    { top: 31, bottom: 49, lift: -fPop * 16 }, // Fiber & Zinc (cabbage, sweet potato, kale)
-    { top: 49, bottom: 34, lift: -wPop * 8 }, // Hydration (cucumber, watermelon)
-    { top: 65, bottom: 0, lift: 0 }, // Base ceramic bowl
+    { top: 0, bottom: 68, lift: -pPop * 26 },
+    { top: 31, bottom: 49, lift: -fPop * 16 },
+    { top: 49, bottom: 34, lift: -wPop * 8 },
+    { top: 65, bottom: 0, lift: 0 },
+  ];
+
+  // Animated Figma cursor visiting each pointer tag on its exact spoken cue
+  const cursorWaypoints = [
+    { frame: Math.max(0, cues.protein - 18), x: 960, y: 420 },
+    { frame: cues.protein, x: 1440, y: 155 },
+    { frame: cues.fiber, x: 420, y: 290 },
+    { frame: cues.zinc, x: 420, y: 490 },
+    { frame: cues.water, x: 1440, y: 510 },
   ];
 
   return (
@@ -38,17 +48,7 @@ export const RisoScene03: React.FC = () => {
         }}
       >
         <div style={{ width: "100%", textAlign: "center", zIndex: 10 }}>
-          <div
-            style={{
-              fontFamily: FONT_ANTON,
-              fontSize: 176,
-              lineHeight: 0.88,
-              letterSpacing: "0.01em",
-              color: RISO_COLORS.ink,
-            }}
-          >
-            POWER BOWL
-          </div>
+          <RisoHeadline text="POWER BOWL" startFrame={4} fontSize={174} />
         </div>
 
         <div
@@ -69,7 +69,6 @@ export const RisoScene03: React.FC = () => {
           ASSEMBLY // SYSTEM 01
         </div>
 
-        {/* Centerpiece: Exploding AI-Illustrated Risograph Power Bowl */}
         <div
           style={{
             position: "relative",
@@ -99,7 +98,6 @@ export const RisoScene03: React.FC = () => {
             </div>
           ))}
 
-          {/* Angled Figma Pointer Tags Synced to Exact Word Cues */}
           <div style={{ position: "absolute", right: 110, top: 85, zIndex: 12 }}>
             <FigmaPointerTag label="PROTEIN" sub="+34g KERATIN" color="coral" side="right" pop={pPop} />
           </div>
@@ -112,8 +110,11 @@ export const RisoScene03: React.FC = () => {
           <div style={{ position: "absolute", right: 110, bottom: 105, zIndex: 12 }}>
             <FigmaPointerTag label="HYDRATION" sub="3L DAILY WATER" color="coral" side="right" pop={wPop} />
           </div>
+
+          <RisoCursor waypoints={cursorWaypoints} />
         </div>
       </AbsoluteFill>
+      <RisoRibbonWipe durationFrames={s3.durationFrames} color={RISO_COLORS.coral} />
     </RisoPaperCanvas>
   );
 };
